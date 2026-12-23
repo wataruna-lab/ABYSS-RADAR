@@ -576,6 +576,22 @@ button, input, select {
   z-index: 2;
   pointer-events: none;
 }
+.overlap-enemy {
+  position: absolute;
+  top: 1px; right: 1px;
+  background: rgba(239, 68, 68, 0.95);
+  color: #fff;
+  border: 1px solid #fde047;
+  border-radius: 4px;
+  padding: 1px 3px;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1.1;
+  z-index: 5;
+  pointer-events: none;
+  box-shadow: 0 0 6px rgba(248, 113, 113, 0.85);
+  animation: pulseEnemy 1.2s infinite;
+}
 .base-icon {
   position: absolute;
   inset: 2px;
@@ -731,7 +747,7 @@ button, input, select {
   <!-- ================= TITLE SCREEN ================= -->
   <div id="screen-title">
     <div class="hero">
-      <div class="hero-badge">NAVAL STEALTH TACTICS v2</div>
+      <div class="hero-badge">NAVAL STEALTH TACTICS v3</div>
       <h1>ABYSS-RADAR</h1>
       <p>見えない敵を索敵し、裏をかく。<br>戦艦と潜水艦の非対称ターン制・心理海戦ゲーム</p>
     </div>
@@ -936,8 +952,8 @@ button, input, select {
 // ============================================================
 // CONSTANTS & MODE DEFINITIONS
 // ============================================================
-const SAVE_KEY = 'abyss_radar_v2_save';
-const ROOM_PREFIX = 'abyss-radar-v2-room-';
+const SAVE_KEY = 'abyss_radar_v3_save';
+const ROOM_PREFIX = 'abyss-radar-v3-room-';
 const COL_LABELS = 'ABCDEFGHIJ';
 const SUB_MAX_BATTERY = 3; // 3 moves -> forced surface (recharges after BB turn)
 
@@ -997,21 +1013,23 @@ const GUIDE_TEXTS = {
       <li>お互いの艦は基本的に<strong>見えません</strong>。爆雷の反応・水柱、魚雷の軌道、ソナー残響、強制浮上から居場所を読み合います。</li>
       <li><span class="tag-bb">戦艦側</span>は敵潜水艦を全滅させれば勝利。</li>
       <li><span class="tag-sub">潜水艦側</span>は敵戦艦を全滅させれば勝利（総力戦では敵の<strong>補給港</strong>破壊でも勝利）。</li>
-      <li>移動先に敵が隠れていた場合は<strong>「接触衝突」</strong>が発生し、双方1ダメージ＋位置が露出します。</li>
+      <li><strong>潜航中は衝突なし（すれ違いOK）！</strong>海面と海中で層が異なるため、潜航中の潜水艦とは同じマスに重なってもぶつかりません。</li>
+      <li>ただし潜水艦が<strong>浮上中</strong>に戦艦が突っ込むと<strong>「衝角突撃（ラム）」</strong>で潜水艦に1ダメ（戦艦は無傷）＋そのまま追撃爆雷も可能！</li>
     </ul>`,
   bb: `
     <span class="tag-bb">🚢 戦艦艦隊の戦い方</span>
     <ul>
       <li><strong>高機動（移動1〜2マス → 攻撃）：</strong>縦横に最大2マス移動して魚雷の射線をかわし、包囲網を敷きます。</li>
-      <li><strong>爆雷（周囲8マス）：</strong>直撃で<strong>1ダメ</strong>。外れても着弾点の周囲8マスに敵がいれば<strong>「至近弾（近）」</strong>の反応あり。ただし爆雷の水柱（🌊）は潜水艦側にも2ターン見えます。</li>
-      <li><strong>浮上した敵を狙い撃ち：</strong>潜水艦が3回移動して<strong>強制浮上</strong>すると、次の戦艦ターンに正確な位置が丸見えになります！</li>
+      <li><strong>爆雷（自分の真下＋周囲8マス）：</strong>直撃で<strong>1ダメ</strong>。真下に潜り込んだ敵潜も攻撃可能！外れても着弾点の周囲8マスに敵がいれば<strong>「至近弾（近）」</strong>の反応あり（水柱🌊は潜水艦側にも2ターン見えます）。</li>
+      <li><strong>浮上艦への衝角突撃（ラム）：</strong>3回移動して<strong>強制浮上</strong>した潜水艦に突っ込むと体当たり1ダメ（戦艦は無傷）＋さらに追撃爆雷まで叩き込めます！</li>
       <li><strong>補給港（総力戦）：</strong>港に停泊して修理するとHP+1回復＆機雷補充（停泊中は位置露出）。</li>
     </ul>`,
   sub: `
     <span class="tag-sub">🦈 潜水艦隊の戦い方</span>
     <ul>
       <li><strong>一撃離脱（行動順フリー！）：</strong>潜水艦は<strong>「攻撃→移動」</strong>が可能！魚雷やソナーを撃った直後に1マス逃げて、敵の反撃をかわす心理戦が醍醐味です。</li>
-      <li><strong>バッテリー制（移動3回で強制浮上）：</strong>1マス動くたびに🔋が1減少。0になると充電のため<strong>強制浮上</strong>し、次の戦艦ターンに位置が丸見えになります（その後🔋全回復）。動かずに潜伏すれば🔋温存！</li>
+      <li><strong>バッテリー制（移動3回で強制浮上）：</strong>1マス動くたびに🔋が1減少。0になると充電のため<strong>強制浮上</strong>し、次の戦艦ターンに位置が丸見えになります（戦艦の真下で浮上すると船底に激突し1ダメ！）。動かずに潜伏すれば🔋温存！</li>
+      <li><strong>機雷（艦隊戦〜）：</strong>敵が移動して踏んだときだけ起爆する純粋な罠（設置時の即起爆なし）。</li>
       <li><strong>魚雷＆ソナー：</strong>魚雷は直線4〜5マス（発射ラインが露出）。ソナーは全戦艦を探知し、敵には<strong>発信地点の残響（📡）</strong>だけが残ります。</li>
       <li><strong>爆雷の水柱（🌊）：</strong>戦艦が爆雷を落としたマスが2ターン残るため、「水柱のすぐ隣に戦艦がいる」と逆算できます！</li>
     </ul>`,
@@ -1242,7 +1260,7 @@ function createNewGame(cfg) {
   });
 
   const state = {
-    version: 2,
+    version: 3,
     rev: 1,
     playMode: cfg.playMode,
     difficulty: cfg.difficulty,
@@ -1356,7 +1374,6 @@ function getDepthChargeCells(ship) {
   const res = [];
   for (let dy = -1; dy <= 1; dy++) {
     for (let dx = -1; dx <= 1; dx++) {
-      if (dx === 0 && dy === 0) continue;
       const nx = ship.x + dx, ny = ship.y + dy;
       if (!inBounds(nx, ny, size)) continue;
       if (G.terrain[ny][nx] === 1) continue;
@@ -1505,24 +1522,33 @@ function executeMove(shipId, tx, ty) {
     const nx = oldX + valid.dx * s;
     const ny = oldY + valid.dy * s;
 
-    // Enemy collision?
-    const enemy = getShipAt(nx, ny, oppSide(ship.side));
-    if (enemy) {
-      ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
-      enemy.revealedUntilPly = Math.max(enemy.revealedUntilPly, G.ply + 2);
-      addLog(`⚠️ ${coordStr(nx, ny)}付近で敵艦と接触衝突！双方1ダメージ＆位置露出！`, 'log-hit');
-      damageShip(ship, 1, '接触衝突');
-      damageShip(enemy, 1, '接触衝突');
-      if (G.aiBelief) {
-        if (ship.side === G.mySide) G.aiBelief.grid[curY][curX] = 100;
-        if (enemy.side === G.mySide) G.aiBelief.grid[ny][nx] = 100;
+    // v3: Submerged pass-through! Collision ONLY if BB rams a SURFACED submarine!
+    if (ship.side === 'bb') {
+      const enemySub = getShipAt(nx, ny, 'sub');
+      if (enemySub && enemySub.surfaced) {
+        ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
+        addLog(`💥 衝角突撃（ラム）！浮上中の敵潜(${coordStr(nx, ny)})に体当たりし1ダメージ！（戦艦は無傷・追撃可能）`, 'log-hit');
+        damageShip(enemySub, 1, '戦艦の衝角突撃');
+        if (G.aiBelief && G.mySide === 'bb') G.aiBelief.grid[curY][curX] = 100;
+        if (!enemySub.alive) {
+          // Sank the surfaced sub -> BB moves into the cell
+          curX = nx; curY = ny;
+          const mineIdx = G.mines.findIndex(mn => mn.side !== ship.side && mn.x === nx && mn.y === ny);
+          if (mineIdx !== -1) {
+            G.mines.splice(mineIdx, 1);
+            ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
+            addLog(`💣 ${coordStr(nx, ny)}で機雷に触雷！1ダメージ＆位置露出！`, 'log-hit');
+            damageShip(ship, 1, '機雷触雷');
+            if (G.aiBelief && ship.side === G.mySide) G.aiBelief.grid[ny][nx] = 100;
+          }
+        }
+        break;
       }
-      break;
     }
 
     curX = nx; curY = ny;
 
-    // Enemy mine?
+    // Enemy mine? (Triggers strictly on moving into the cell)
     const mineIdx = G.mines.findIndex(mn => mn.side !== ship.side && mn.x === nx && mn.y === ny);
     if (mineIdx !== -1) {
       G.mines.splice(mineIdx, 1);
@@ -1544,15 +1570,22 @@ function executeMove(shipId, tx, ty) {
   ship.y = curY;
   ship.movedThisTurn = true;
 
-  // v2: Submarine battery depletion -> Forced Surface on 3rd move!
+  // v3: Submarine battery depletion -> Forced Surface on 3rd move!
   if (ship.alive && ship.side === 'sub') {
     ship.battery = Math.max(0, ship.battery - 1);
     if (ship.battery <= 0) {
       ship.surfaced = true;
       ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 1);
-      addLog(`🔋 ${ship.name}がバッテリー切れで強制浮上！次の戦艦ターンに${coordStr(ship.x, ship.y)}が露出！`, 'log-hit');
-      playTone('surface');
-      vibrate([40, 30, 60]);
+      const bbAbove = getShipAt(ship.x, ship.y, 'bb');
+      if (bbAbove) {
+        bbAbove.revealedUntilPly = Math.max(bbAbove.revealedUntilPly, G.ply + 2);
+        addLog(`💥 ${ship.name}が戦艦の真下(${coordStr(ship.x, ship.y)})で強制浮上し船底に激突！1ダメージ＆位置露出！`, 'log-hit');
+        damageShip(ship, 1, '戦艦直下での浮上衝突');
+      } else {
+        addLog(`🔋 ${ship.name}がバッテリー切れで強制浮上！次の戦艦ターンに${coordStr(ship.x, ship.y)}が露出！`, 'log-hit');
+        playTone('surface');
+        vibrate([40, 30, 60]);
+      }
       if (G.aiBelief && G.mySide === 'sub') {
         G.aiBelief.grid[ship.y][ship.x] = 100;
       }
@@ -1747,18 +1780,11 @@ function executeMine(shipId, tx, ty) {
   if (!valid) return false;
 
   ship.minesLeft -= 1;
-  const enemy = getShipAt(tx, ty, oppSide(ship.side));
-  if (enemy) {
-    enemy.revealedUntilPly = Math.max(enemy.revealedUntilPly, G.ply + 2);
-    addLog(`💣 敷設した機雷が${coordStr(tx, ty)}の敵艦に即座に起爆！1ダメージ！`, 'log-hit');
-    damageShip(enemy, 1, '機雷直撃');
-  } else {
-    G.mines.push({ id: `m-${G.ply}-${tx}-${ty}`, side: ship.side, x: tx, y: ty });
-    addLog(`🟣 ${sideLabel(ship.side)}が海域に機雷を敷設（残弾${ship.minesLeft}）`, 'log-sys');
-    playTone('click');
-  }
+  // v3: Pure trap — never instant-detonates on placement; triggers only when enemy moves into this cell!
+  G.mines.push({ id: `m-${G.ply}-${tx}-${ty}`, side: ship.side, x: tx, y: ty });
+  addLog(`🟣 ${sideLabel(ship.side)}が海域に機雷を敷設（残弾${ship.minesLeft}）`, 'log-sys');
+  playTone('click');
 
-  checkWinCondition();
   finalizeAction(ship);
   return true;
 }
@@ -2104,8 +2130,12 @@ function runCPUTurn(cpuSide) {
             if (surfNow.length > 0 && diff !== 'easy') {
               const t0 = surfNow[0];
               const d = chebyshev(mv.x, mv.y, t0.x, t0.y);
-              sc -= d * 18;
-              if (d === 1) sc += 45;
+              if (mv.x === t0.x && mv.y === t0.y) {
+                sc += 130; // Option 2: Ram surfaced sub + follow-up DC!
+              } else {
+                sc -= d * 18;
+                if (d === 1) sc += 45;
+              }
             } else {
               const onAlert = G.torpAlerts.bb.some(al => al.cells.some(c => c.x === mv.x && c.y === mv.y));
               if (onAlert && diff !== 'easy') sc -= 35;
@@ -2122,8 +2152,8 @@ function runCPUTurn(cpuSide) {
       }
 
       if (canShipAct(ship)) {
-        // Direct hit on surfaced adjacent sub?
-        const surfAdj = getAliveShips('sub').find(e => e.surfaced && chebyshev(e.x, e.y, ship.x, ship.y) === 1);
+        // Direct hit on surfaced sub (underneath or adjacent)?
+        const surfAdj = getAliveShips('sub').find(e => e.surfaced && chebyshev(e.x, e.y, ship.x, ship.y) <= 1);
         if (surfAdj && diff !== 'easy') {
           executeDepthCharge(ship.id, surfAdj.x, surfAdj.y);
           continue;
@@ -2206,6 +2236,7 @@ function runCPUTurn(cpuSide) {
               else if (d === 2) sc += 10;
               else sc += 22;
               if (mv.x !== bestTarget.x && mv.y !== bestTarget.y) sc += 15;
+              if (ship.battery === 1 && belief[mv.y][mv.x] > 45) sc -= 50; // Avoid surfacing right beneath BB!
               if (sc > bestMvScore) { bestMvScore = sc; bestMove = mv; }
             }
             executeMove(ship.id, bestMove.x, bestMove.y);
@@ -2628,7 +2659,7 @@ function renderPrompt(viewer) {
       el.textContent = `${ship.name}：緑のマスをタップして移動（または下のボタンで爆雷・機雷）`;
     }
   } else if (localUI.mode === 'depth') {
-    el.textContent = `${ship.name}：赤い周囲8マスから爆雷を落とす場所をタップ！`;
+    el.textContent = `${ship.name}：赤いマス（自分の真下＋周囲8マス）から爆雷を落とす場所をタップ！`;
   } else if (localUI.mode === 'torp') {
     el.textContent = localUI.torpDir
       ? `${ship.name}：黄色の射線を確認し、「魚雷発射」を押すか同じラインを再タップ！`
@@ -2785,9 +2816,10 @@ function renderBoard(viewer) {
         cell.appendChild(mkEl);
       }
 
-      // Ships
+      // Ships (v3: BB & submerged Sub can share a cell; show overlap badge if enemy is visible!)
       const myShip = getShipAt(x, y, viewer);
       const enShip = getShipAt(x, y, oppSide(viewer));
+      const enVisible = enShip && (G.phase === 'gameover' || enShip.revealedUntilPly >= G.ply || enShip.surfaced);
 
       if (myShip) {
         const u = document.createElement('div');
@@ -2799,7 +2831,13 @@ function renderBoard(viewer) {
           : `♥${myShip.hp}`;
         u.innerHTML = `<span>${myShip.short}</span><span class="unit-meta">${subMeta}</span>`;
         cell.appendChild(u);
-      } else if (enShip && (G.phase === 'gameover' || enShip.revealedUntilPly >= G.ply || enShip.surfaced)) {
+        if (enVisible) {
+          const ov = document.createElement('div');
+          ov.className = 'overlap-enemy';
+          ov.textContent = `${enShip.surfaced ? '浮上' : '敵'}♥${enShip.hp}`;
+          cell.appendChild(ov);
+        }
+      } else if (enVisible) {
         const u = document.createElement('div');
         u.className = 'unit-badge unit-enemy' + (enShip.surfaced ? ' surfaced-enemy' : '');
         u.innerHTML = `<span>${enShip.surfaced ? '浮上' : '敵'}</span><span class="unit-meta">♥${enShip.hp}</span>`;
@@ -2874,7 +2912,7 @@ function renderControls(viewer) {
   });
 
   if (viewer === 'bb') {
-    addActBtn('💣 爆雷', '周囲8マス', 'depth', !canShipAct(ship), () => {
+    addActBtn('💣 爆雷', '真下+周囲8', 'depth', !canShipAct(ship), () => {
       localUI.mode = 'depth';
       renderAll();
     });
@@ -3078,7 +3116,7 @@ function showHelpModal() {
   openModal(`
     <h2>📘 ABYSS-RADAR ルール＆見方</h2>
     <div class="legend-grid">
-      <div class="legend-item"><strong>🚢 青コマ</strong>：戦艦（1〜2マス移動）</div>
+      <div class="legend-item"><strong>🚢 青コマ</strong>：戦艦（浮上潜に体当たり可）</div>
       <div class="legend-item"><strong>🦈 黄コマ</strong>：潜水艦（攻撃→移動OK）</div>
       <div class="legend-item"><strong>⚡ バッテリー</strong>：3回移動で強制浮上</div>
       <div class="legend-item"><strong>浮上コマ</strong>：1Tだけ戦艦に丸見え</div>
