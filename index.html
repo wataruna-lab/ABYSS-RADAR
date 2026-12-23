@@ -40,11 +40,9 @@ button, input, select {
 }
 .hidden { display: none !important; }
 
-/* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
-/* App container */
 #app {
   max-width: 540px;
   margin: 0 auto;
@@ -115,7 +113,7 @@ button, input, select {
   gap: 8px;
 }
 
-/* Guide Tabs on Title */
+/* Guide Tabs */
 .guide-tabs {
   display: flex;
   gap: 6px;
@@ -148,10 +146,7 @@ button, input, select {
   border-radius: 10px;
   padding: 10px 12px;
 }
-.guide-body ul {
-  margin: 4px 0 0;
-  padding-left: 18px;
-}
+.guide-body ul { margin: 4px 0 0; padding-left: 18px; }
 .guide-body li { margin-bottom: 4px; }
 .tag-bb { color: var(--bb); font-weight: 700; }
 .tag-sub { color: var(--sub); font-weight: 700; }
@@ -159,10 +154,7 @@ button, input, select {
 .tag-danger { color: var(--danger); font-weight: 700; }
 
 /* Option buttons */
-.seg-group {
-  display: grid;
-  gap: 8px;
-}
+.seg-group { display: grid; gap: 8px; }
 .seg-2 { grid-template-columns: 1fr 1fr; }
 .seg-3 { grid-template-columns: 1fr 1fr 1fr; }
 
@@ -182,20 +174,10 @@ button, input, select {
   background: rgba(46,230,166,0.13);
   box-shadow: 0 0 0 1px rgba(46,230,166,0.25) inset;
 }
-.opt-btn.selected-bb {
-  border-color: var(--bb);
-  background: rgba(56,189,248,0.16);
-}
-.opt-btn.selected-sub {
-  border-color: var(--sub);
-  background: rgba(251,191,36,0.16);
-}
+.opt-btn.selected-bb { border-color: var(--bb); background: rgba(56,189,248,0.16); }
+.opt-btn.selected-sub { border-color: var(--sub); background: rgba(251,191,36,0.16); }
 
-.row {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
+.row { display: flex; gap: 8px; align-items: center; }
 .input {
   width: 100%;
   background: #081422;
@@ -232,26 +214,11 @@ button, input, select {
   font-size: 15px;
   box-shadow: 0 4px 16px rgba(14,165,233,0.28);
 }
-.btn-secondary {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-.btn-warn {
-  background: rgba(251,191,36,0.18);
-  border: 1px solid var(--sub);
-  color: var(--sub);
-}
-.btn-danger {
-  background: rgba(248,113,113,0.18);
-  border: 1px solid var(--danger);
-  color: var(--danger);
-}
-.btn-sm {
-  padding: 7px 10px;
-  font-size: 12px;
-  border-radius: 8px;
-}
+.btn-secondary { background: var(--panel2); border: 1px solid var(--border); color: var(--text); }
+.btn-warn { background: rgba(251,191,36,0.18); border: 1px solid var(--sub); color: var(--sub); }
+.btn-danger { background: rgba(248,113,113,0.18); border: 1px solid var(--danger); color: var(--danger); }
+.btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+.btn-xs { padding: 5px 8px; font-size: 11.5px; border-radius: 7px; }
 
 .resume-banner {
   background: linear-gradient(135deg, rgba(46,230,166,0.14), rgba(56,189,248,0.12));
@@ -289,11 +256,12 @@ button, input, select {
 
 .conn-badge {
   font-size: 11px;
-  padding: 3px 8px;
+  padding: 4px 8px;
   border-radius: 999px;
   background: rgba(46,230,166,0.14);
   color: var(--sonar);
   border: 1px solid rgba(46,230,166,0.35);
+  cursor: pointer;
 }
 .conn-badge.offline {
   background: rgba(248,113,113,0.15);
@@ -330,27 +298,10 @@ button, input, select {
   gap: 8px;
   flex-wrap: wrap;
 }
-.ap-dots {
-  display: inline-flex;
-  gap: 4px;
-  align-items: center;
-}
-.ap-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: #1f3650;
-  border: 1px solid var(--border);
-}
-.ap-dot.on {
-  background: var(--sonar);
-  box-shadow: 0 0 6px var(--sonar);
-}
-.fleet-chips {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
+.ap-dots { display: inline-flex; gap: 4px; align-items: center; }
+.ap-dot { width: 10px; height: 10px; border-radius: 50%; background: #1f3650; border: 1px solid var(--border); }
+.ap-dot.on { background: var(--sonar); box-shadow: 0 0 6px var(--sonar); }
+.fleet-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
 .ship-chip {
   flex: 0 0 auto;
   background: var(--panel2);
@@ -391,15 +342,28 @@ button, input, select {
   padding: 8px;
   position: relative;
 }
+.board-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
 .board-grid {
   display: grid;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   gap: 2px;
   background: #10263d;
   border: 1px solid #1e3b5c;
   border-radius: 8px;
   overflow: hidden;
+}
+#board-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
 }
 .cell {
   position: relative;
@@ -412,13 +376,8 @@ button, input, select {
   transition: background 0.12s;
 }
 .cell.alt { background: var(--sea-alt); }
-.cell.island {
-  background: linear-gradient(135deg, #2d463a, #1d2f27);
-  cursor: not-allowed;
-}
-.cell.shallow {
-  background: linear-gradient(135deg, #16495c, #11384a);
-}
+.cell.island { background: linear-gradient(135deg, #2d463a, #1d2f27); cursor: not-allowed; }
+.cell.shallow { background: linear-gradient(135deg, #16495c, #11384a); }
 .cell-coord {
   position: absolute;
   top: 1px; left: 2px;
@@ -427,36 +386,13 @@ button, input, select {
   pointer-events: none;
   line-height: 1;
 }
-.cell.hl-move {
-  background: rgba(46,230,166,0.22) !important;
-  box-shadow: inset 0 0 0 1.5px rgba(46,230,166,0.75);
-}
-.cell.hl-attack {
-  background: rgba(248,113,113,0.22) !important;
-  box-shadow: inset 0 0 0 1.5px rgba(248,113,113,0.8);
-}
-.cell.hl-mine {
-  background: rgba(192,132,252,0.22) !important;
-  box-shadow: inset 0 0 0 1.5px rgba(192,132,252,0.8);
-}
-.cell.hl-torp {
-  background: rgba(251,191,36,0.24) !important;
-  box-shadow: inset 0 0 0 1.5px rgba(251,191,36,0.85);
-}
-.cell.hl-torp-preview {
-  background: rgba(251,191,36,0.42) !important;
-  box-shadow: inset 0 0 0 2px #fde047;
-}
-.cell.hl-selected {
-  box-shadow: inset 0 0 0 2.5px #fff !important;
-}
-.cell.hl-torp-alert {
-  background: rgba(248,113,113,0.16);
-  box-shadow: inset 0 0 0 1px rgba(248,113,113,0.55);
-}
-.cell.hl-quadrant {
-  background: rgba(46,230,166,0.11);
-}
+.cell.hl-move { background: rgba(46,230,166,0.22) !important; box-shadow: inset 0 0 0 1.5px rgba(46,230,166,0.75); }
+.cell.hl-attack { background: rgba(248,113,113,0.22) !important; box-shadow: inset 0 0 0 1.5px rgba(248,113,113,0.8); }
+.cell.hl-mine { background: rgba(192,132,252,0.22) !important; box-shadow: inset 0 0 0 1.5px rgba(192,132,252,0.8); }
+.cell.hl-torp { background: rgba(251,191,36,0.24) !important; box-shadow: inset 0 0 0 1.5px rgba(251,191,36,0.85); }
+.cell.hl-torp-preview { background: rgba(251,191,36,0.42) !important; box-shadow: inset 0 0 0 2px #fde047; }
+.cell.hl-selected { box-shadow: inset 0 0 0 2.5px #fff !important; }
+.cell.hl-torp-alert { background: rgba(248,113,113,0.16); box-shadow: inset 0 0 0 1px rgba(248,113,113,0.55); }
 
 /* Tokens inside cell */
 .unit-badge {
@@ -473,21 +409,11 @@ button, input, select {
   z-index: 3;
   box-shadow: 0 2px 6px rgba(0,0,0,0.45);
 }
-.unit-bb {
-  background: linear-gradient(145deg, #0ea5e9, #0369a1);
-  color: #fff;
-  border: 1px solid #7dd3fc;
-}
-.unit-sub {
-  background: linear-gradient(145deg, #f59e0b, #b45309);
-  color: #130b00;
-  border: 1px solid #fde68a;
-}
-.unit-sub.surfaced-self {
-  box-shadow: 0 0 0 2px var(--danger), 0 0 10px rgba(248,113,113,0.7);
-}
+.unit-bb { background: linear-gradient(145deg, #0ea5e9, #0369a1); color: #fff; border: 1px solid #7dd3fc; }
+.unit-sub { background: linear-gradient(145deg, #f59e0b, #b45309); color: #130b00; border: 1px solid #fde68a; }
+.unit-sub.surfaced-self { box-shadow: 0 0 0 2px var(--danger), 0 0 10px rgba(248,113,113,0.7); }
 .unit-enemy {
-  background: rgba(248,113,113,0.25);
+  background: rgba(248,113,113,0.26);
   border: 1.5px dashed var(--danger);
   color: #fecaca;
   animation: pulseEnemy 1.4s infinite;
@@ -497,20 +423,22 @@ button, input, select {
   border: 2px solid #fde047;
   color: #fff;
 }
+.unit-ghost {
+  background: rgba(148,163,184,0.15);
+  border: 1.5px dotted rgba(148,163,184,0.7);
+  color: #cbd5e1;
+  font-weight: 700;
+}
+.unit-sunk {
+  opacity: 0.42;
+  filter: grayscale(0.75);
+}
 @keyframes pulseEnemy {
   0%,100% { transform: scale(0.94); opacity: 0.85; }
   50% { transform: scale(1.03); opacity: 1; }
 }
-.unit-meta {
-  font-size: 8.5px;
-  margin-top: 1px;
-  opacity: 0.96;
-  white-space: nowrap;
-}
-.unit-acted {
-  opacity: 0.6;
-  filter: saturate(0.55);
-}
+.unit-meta { font-size: 8.5px; margin-top: 1px; opacity: 0.96; white-space: nowrap; }
+.unit-acted { opacity: 0.6; filter: saturate(0.55); }
 
 .marker {
   position: absolute;
@@ -539,11 +467,7 @@ button, input, select {
   font-weight: 900;
   font-size: 11px;
 }
-.marker-miss {
-  color: rgba(134,163,195,0.65);
-  font-size: 13px;
-  font-weight: 700;
-}
+.marker-miss { color: rgba(134,163,195,0.65); font-size: 13px; font-weight: 700; }
 .marker-echo {
   width: 82%; height: 82%;
   border-radius: 50%;
@@ -562,20 +486,8 @@ button, input, select {
   color: #bae6fd;
   font-size: 12px;
 }
-.marker-oil {
-  position: absolute;
-  bottom: 2px; right: 2px;
-  font-size: 10px;
-  z-index: 2;
-  pointer-events: none;
-}
-.marker-mine {
-  position: absolute;
-  top: 2px; right: 2px;
-  font-size: 10px;
-  z-index: 2;
-  pointer-events: none;
-}
+.marker-oil { position: absolute; bottom: 2px; right: 2px; font-size: 10px; z-index: 2; pointer-events: none; }
+.marker-mine { position: absolute; top: 2px; right: 2px; font-size: 10px; z-index: 2; pointer-events: none; }
 .overlap-enemy {
   position: absolute;
   top: 1px; right: 1px;
@@ -590,7 +502,11 @@ button, input, select {
   z-index: 5;
   pointer-events: none;
   box-shadow: 0 0 6px rgba(248, 113, 113, 0.85);
-  animation: pulseEnemy 1.2s infinite;
+}
+.overlap-enemy.ghost {
+  background: rgba(71, 85, 105, 0.9);
+  border-color: #cbd5e1;
+  box-shadow: none;
 }
 .base-icon {
   position: absolute;
@@ -607,18 +523,8 @@ button, input, select {
   z-index: 1;
   pointer-events: none;
 }
-.island-icon {
-  font-size: 13px;
-  opacity: 0.85;
-  pointer-events: none;
-}
-.shallow-tag {
-  position: absolute;
-  bottom: 1px; left: 2px;
-  font-size: 8px;
-  color: rgba(125,211,252,0.65);
-  pointer-events: none;
-}
+.island-icon { font-size: 13px; opacity: 0.85; pointer-events: none; }
+.shallow-tag { position: absolute; bottom: 1px; left: 2px; font-size: 8px; color: rgba(125,211,252,0.65); pointer-events: none; }
 
 /* Action Controls */
 .action-panel {
@@ -630,11 +536,7 @@ button, input, select {
   flex-direction: column;
   gap: 8px;
 }
-.action-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
+.action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .act-btn {
   background: var(--panel2);
   border: 1.5px solid var(--border);
@@ -653,29 +555,64 @@ button, input, select {
 .act-btn.active { border-color: var(--sonar); background: rgba(46,230,166,0.18); color: #fff; }
 .act-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
+/* Replay Controls */
+.replay-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.replay-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sonar);
+  font-weight: 700;
+}
+.replay-slider {
+  width: 100%;
+  accent-color: var(--sonar);
+}
+.filter-pills {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filter-pill.active {
+  background: rgba(46,230,166,0.18);
+  border-color: var(--sonar);
+  color: #fff;
+}
+
 /* Log */
 .log-box {
   background: #081422;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 8px 10px;
-  max-height: 92px;
+  max-height: 96px;
   overflow-y: auto;
   font-size: 11.5px;
   line-height: 1.5;
 }
-.log-entry {
-  border-bottom: 1px solid rgba(30,59,92,0.4);
-  padding: 2px 0;
-  color: #c5d9ed;
-}
+.log-entry { border-bottom: 1px solid rgba(30,59,92,0.4); padding: 2px 0; color: #c5d9ed; }
 .log-entry:last-child { border-bottom: none; }
 .log-hit { color: #fca5a5; font-weight: 700; }
 .log-near { color: #fde68a; font-weight: 700; }
 .log-sonar { color: #6ee7b7; font-weight: 700; }
 .log-sys { color: #7dd3fc; }
 
-/* Modal / Overlay */
+/* Modal */
 .overlay {
   position: fixed;
   inset: 0;
@@ -700,32 +637,11 @@ button, input, select {
   flex-direction: column;
   gap: 12px;
 }
-.modal h2 {
-  margin: 0;
-  font-size: 18px;
-  color: #fff;
-}
-.modal p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.55;
-}
-.legend-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  font-size: 11.5px;
-  color: #cfe0f2;
-}
-.legend-item {
-  background: #091626;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 8px;
-}
+.modal h2 { margin: 0; font-size: 18px; color: #fff; }
+.modal p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+.legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px; color: #cfe0f2; }
+.legend-item { background: #091626; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
 
-/* Responsive cell font adjustments */
 .size-6 .unit-badge { font-size: 13.5px; }
 .size-8 .unit-badge { font-size: 11.5px; }
 .size-10 .unit-badge { font-size: 9.5px; }
@@ -735,11 +651,7 @@ button, input, select {
 .size-10 .base-icon { font-size: 9px; }
 .size-10 .marker-echo, .size-10 .marker-splash { font-size: 10px; }
 
-.small-note {
-  font-size: 11px;
-  color: var(--muted);
-  line-height: 1.45;
-}
+.small-note { font-size: 11px; color: var(--muted); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -747,12 +659,11 @@ button, input, select {
   <!-- ================= TITLE SCREEN ================= -->
   <div id="screen-title">
     <div class="hero">
-      <div class="hero-badge">NAVAL STEALTH TACTICS v3</div>
+      <div class="hero-badge">NAVAL STEALTH TACTICS v4</div>
       <h1>ABYSS-RADAR</h1>
       <p>見えない敵を索敵し、裏をかく。<br>戦艦と潜水艦の非対称ターン制・心理海戦ゲーム</p>
     </div>
 
-    <!-- Resume Save Banner -->
     <div id="resume-box" class="resume-banner hidden" style="margin-top:10px;">
       <div class="resume-info" id="resume-text"></div>
       <div class="row">
@@ -761,7 +672,6 @@ button, input, select {
       </div>
     </div>
 
-    <!-- Game Explanation / Rules on Title -->
     <div class="card" style="margin-top:10px;">
       <div class="card-title">
         <span>📘 遊び方・ルール説明</span>
@@ -777,7 +687,6 @@ button, input, select {
       <div class="guide-body" id="title-guide-body"></div>
     </div>
 
-    <!-- Setup Card -->
     <div class="card" style="margin-top:10px;display:flex;flex-direction:column;gap:12px;">
       <div>
         <div class="card-title">1. プレイモード</div>
@@ -797,7 +706,6 @@ button, input, select {
         </div>
       </div>
 
-      <!-- CPU Difficulty -->
       <div id="box-difficulty">
         <div class="card-title">2. CPUの強さ</div>
         <div class="seg-group seg-3" id="opt-diff">
@@ -816,9 +724,8 @@ button, input, select {
         </div>
       </div>
 
-      <!-- Online Room Setup -->
       <div id="box-online" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
-        <div class="card-title">2. 通信対戦の部屋設定（途中切断・復帰対応）</div>
+        <div class="card-title">2. 通信対戦の部屋設定（途中切断・自動復帰対応）</div>
         <div class="seg-group seg-2" id="opt-role">
           <button class="opt-btn selected" data-val="host">
             <span class="t">部屋を作る（親）</span>
@@ -833,10 +740,9 @@ button, input, select {
           <input id="input-room" class="input" type="text" inputmode="numeric" maxlength="12" placeholder="部屋番号 (例: 0825)" value="0825">
           <button class="btn btn-secondary btn-sm" id="btn-rand-room" style="white-space:nowrap;">🎲 ランダム</button>
         </div>
-        <div class="small-note">※ 通信が切れたりアプリを閉じても、同じ部屋番号で入り直せば自動で続きから同期されます。</div>
+        <div class="small-note">※ スリープや別アプリから戻ると自動で再接続・最新盤面へ同期します。</div>
       </div>
 
-      <!-- Battle Scale (Hidden for Guest) -->
       <div id="box-scale">
         <div class="card-title">3. 戦闘規模（所要時間の目安）</div>
         <div class="seg-group seg-3" id="opt-scale">
@@ -855,7 +761,6 @@ button, input, select {
         </div>
       </div>
 
-      <!-- Side Selection (Hidden for Guest & Pass) -->
       <div id="box-side">
         <div class="card-title">4. あなたの陣営</div>
         <div class="seg-group seg-2" id="opt-side">
@@ -877,21 +782,19 @@ button, input, select {
 
   <!-- ================= GAME SCREEN ================= -->
   <div id="screen-game" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
-    <!-- Top Header -->
     <div class="top-bar">
       <div class="row" style="gap:6px;">
         <span id="turn-badge" class="turn-pill turn-bb">T1 戦艦ターン</span>
         <span id="mode-tag" style="font-size:11px;color:var(--muted);">標準戦</span>
       </div>
       <div class="row" style="gap:5px;">
-        <span id="conn-badge" class="conn-badge hidden">● 接続中</span>
+        <button id="conn-badge" class="conn-badge hidden" title="タップで再接続・同期">● 接続中</button>
         <button class="icon-btn" id="btn-sound" title="効果音 ON/OFF">🔊</button>
         <button class="icon-btn" id="btn-help" title="ルール確認">?</button>
         <button class="icon-btn" id="btn-menu" title="メニュー">☰</button>
       </div>
     </div>
 
-    <!-- Status Strip -->
     <div class="status-bar">
       <div class="status-top">
         <div id="my-summary"></div>
@@ -900,15 +803,15 @@ button, input, select {
       <div class="fleet-chips" id="fleet-chips"></div>
     </div>
 
-    <!-- Instruction / Prompt -->
     <div class="prompt-bar" id="prompt-bar">艦を選択してください。</div>
 
-    <!-- Board -->
     <div class="board-wrap">
-      <div class="board-grid size-6" id="board-grid"></div>
+      <div class="board-stage">
+        <div class="board-grid size-6" id="board-grid"></div>
+        <svg id="board-svg" class="hidden" viewBox="0 0 600 600" preserveAspectRatio="none"></svg>
+      </div>
     </div>
 
-    <!-- Action Controls -->
     <div class="action-panel" id="action-panel">
       <!-- Placement Controls -->
       <div id="ctrl-deploy" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
@@ -933,14 +836,36 @@ button, input, select {
         <div id="wait-msg" style="font-size:13px;color:var(--muted);padding:4px;">相手の行動を待っています...</div>
         <button class="btn btn-warn btn-sm hidden" id="btn-reconnect">🔄 通信を再接続・同期する</button>
       </div>
+
+      <!-- Result Trajectory / Replay Controls -->
+      <div id="ctrl-replay" class="replay-box hidden">
+        <div class="replay-head">
+          <span>🎞 航跡リプレイ</span>
+          <span id="replay-step-label">0 / 0</span>
+        </div>
+        <input id="replay-slider" class="replay-slider" type="range" min="0" max="0" value="0">
+        <div class="row" style="justify-content:space-between;gap:5px;">
+          <button class="btn btn-secondary btn-xs" id="btn-rep-first">⏮</button>
+          <button class="btn btn-secondary btn-xs" id="btn-rep-prev">◀</button>
+          <button class="btn btn-primary btn-xs" id="btn-rep-play" style="flex:2;">▶ 再生</button>
+          <button class="btn btn-secondary btn-xs" id="btn-rep-next">▶</button>
+          <button class="btn btn-secondary btn-xs" id="btn-rep-last">⏭</button>
+        </div>
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px;">
+          <div class="filter-pills" id="replay-filters">
+            <button class="filter-pill active" data-filter="all">全艦の軌跡</button>
+            <button class="filter-pill" data-filter="bb">🚢 戦艦のみ</button>
+            <button class="filter-pill" data-filter="sub">🦈 潜艦のみ</button>
+          </div>
+          <button class="btn btn-secondary btn-xs" id="btn-rep-title">🏠 タイトルへ</button>
+        </div>
+      </div>
     </div>
 
-    <!-- Battle Log -->
     <div class="log-box" id="log-box"></div>
   </div>
 </div>
 
-<!-- ================= MODALS ================= -->
 <div id="modal-overlay" class="overlay hidden">
   <div class="modal" id="modal-content"></div>
 </div>
@@ -952,10 +877,13 @@ button, input, select {
 // ============================================================
 // CONSTANTS & MODE DEFINITIONS
 // ============================================================
-const SAVE_KEY = 'abyss_radar_v3_save';
-const ROOM_PREFIX = 'abyss-radar-v3-room-';
+const SAVE_KEY = 'abyss_radar_v4_save';
+const ROOM_PREFIX = 'abyss-radar-v4-room-';
 const COL_LABELS = 'ABCDEFGHIJ';
-const SUB_MAX_BATTERY = 3; // 3 moves -> forced surface (recharges after BB turn)
+const SUB_MAX_BATTERY = 3;
+
+const BB_TRACK_COLORS = ['#38bdf8', '#22d3ee', '#818cf8', '#60a5fa', '#34d399', '#a5f3fc'];
+const SUB_TRACK_COLORS = ['#fbbf24', '#fb923c', '#f472b6', '#fde047', '#c084fc', '#fca5a5'];
 
 const MODES = {
   std: {
@@ -969,8 +897,7 @@ const MODES = {
     useAP: false, apPerTurn: 0,
     torpRange: 4,
     islands: 0, shallows: 0,
-    hasMines: false, hasOil: false, hasBase: false, hasReinforce: false,
-    boostPly: 20
+    hasMines: false, hasOil: false, hasBase: false, hasReinforce: false
   },
   fleet: {
     id: 'fleet', name: '艦隊戦', desc: '8×8 / 3vs3 (30〜60分)',
@@ -984,8 +911,7 @@ const MODES = {
     useAP: false, apPerTurn: 0,
     torpRange: 5,
     islands: 5, shallows: 0,
-    hasMines: true, hasOil: true, hasBase: false, hasReinforce: false,
-    boostPly: 36
+    hasMines: true, hasOil: true, hasBase: false, hasReinforce: false
   },
   total: {
     id: 'total', name: '総力戦', desc: '10×10 / 5vs5 (60〜120分)',
@@ -1001,8 +927,7 @@ const MODES = {
     useAP: true, apPerTurn: 3,
     torpRange: 5,
     islands: 7, shallows: 6,
-    hasMines: true, hasOil: true, hasBase: true, hasReinforce: true,
-    boostPly: 60
+    hasMines: true, hasOil: true, hasBase: true, hasReinforce: true
   }
 };
 
@@ -1010,42 +935,43 @@ const GUIDE_TEXTS = {
   overview: `
     <strong>見えない敵の位置を推理して撃沈するターン制バトル！</strong>
     <ul>
-      <li>お互いの艦は基本的に<strong>見えません</strong>。爆雷の反応・水柱、魚雷の軌道、ソナー残響、強制浮上から居場所を読み合います。</li>
+      <li>お互いの艦は基本的に<strong>見えません</strong>。爆雷の反応・水柱、魚雷の軌道、ソナー、強制浮上から居場所を読み合います。</li>
       <li><span class="tag-bb">戦艦側</span>は敵潜水艦を全滅させれば勝利。</li>
       <li><span class="tag-sub">潜水艦側</span>は敵戦艦を全滅させれば勝利（総力戦では敵の<strong>補給港</strong>破壊でも勝利）。</li>
-      <li><strong>潜航中は衝突なし（すれ違いOK）！</strong>海面と海中で層が異なるため、潜航中の潜水艦とは同じマスに重なってもぶつかりません。</li>
-      <li>ただし潜水艦が<strong>浮上中</strong>に戦艦が突っ込むと<strong>「衝角突撃（ラム）」</strong>で潜水艦に1ダメ（戦艦は無傷）＋そのまま追撃爆雷も可能！</li>
+      <li><strong>潜航中は衝突なし（すれ違いOK）！</strong>ただし潜水艦が<strong>浮上中</strong>に戦艦が突っ込むと<strong>「衝角突撃（ラム）」</strong>で潜水艦に1ダメ（戦艦は無傷）＋追撃爆雷も可能！</li>
+      <li>決着後は<strong>全艦の動きの軌跡（航跡リプレイ）</strong>をコマ送り再生して振り返れます！</li>
     </ul>`,
   bb: `
     <span class="tag-bb">🚢 戦艦艦隊の戦い方</span>
     <ul>
       <li><strong>高機動（移動1〜2マス → 攻撃）：</strong>縦横に最大2マス移動して魚雷の射線をかわし、包囲網を敷きます。</li>
-      <li><strong>爆雷（自分の真下＋周囲8マス）：</strong>直撃で<strong>1ダメ</strong>。真下に潜り込んだ敵潜も攻撃可能！外れても着弾点の周囲8マスに敵がいれば<strong>「至近弾（近）」</strong>の反応あり（水柱🌊は潜水艦側にも2ターン見えます）。</li>
-      <li><strong>浮上艦への衝角突撃（ラム）：</strong>3回移動して<strong>強制浮上</strong>した潜水艦に突っ込むと体当たり1ダメ（戦艦は無傷）＋さらに追撃爆雷まで叩き込めます！</li>
+      <li><strong>爆雷（自分の真下＋周囲8マス）：</strong>直撃で<strong>1ダメ</strong>。外れても着弾点の周囲8マスに敵がいれば<strong>「至近弾（近）」</strong>の反応あり（水柱🌊は潜水艦側にも2ターン見えます）。</li>
+      <li><strong>浮上艦への衝角突撃（ラム）：</strong>3回移動して<strong>強制浮上</strong>した潜水艦に突っ込むと体当たり1ダメ（戦艦は無傷）＋そのまま追撃爆雷まで叩き込めます！</li>
+      <li><strong>機雷（艦隊戦〜）：</strong>敵が踏むまで消えない永続の罠（設置時の即起爆なし）。</li>
       <li><strong>補給港（総力戦）：</strong>港に停泊して修理するとHP+1回復＆機雷補充（停泊中は位置露出）。</li>
     </ul>`,
   sub: `
     <span class="tag-sub">🦈 潜水艦隊の戦い方</span>
     <ul>
-      <li><strong>一撃離脱（行動順フリー！）：</strong>潜水艦は<strong>「攻撃→移動」</strong>が可能！魚雷やソナーを撃った直後に1マス逃げて、敵の反撃をかわす心理戦が醍醐味です。</li>
+      <li><strong>一撃離脱（行動順フリー！）：</strong>潜水艦は<strong>「攻撃→移動」</strong>が可能！魚雷やソナーを撃った直後に1マス逃げて反撃をかわせます。</li>
       <li><strong>バッテリー制（移動3回で強制浮上）：</strong>1マス動くたびに🔋が1減少。0になると充電のため<strong>強制浮上</strong>し、次の戦艦ターンに位置が丸見えになります（戦艦の真下で浮上すると船底に激突し1ダメ！）。動かずに潜伏すれば🔋温存！</li>
-      <li><strong>機雷（艦隊戦〜）：</strong>敵が移動して踏んだときだけ起爆する純粋な罠（設置時の即起爆なし）。</li>
-      <li><strong>魚雷＆ソナー：</strong>魚雷は直線4〜5マス（発射ラインが露出）。ソナーは全戦艦を探知し、敵には<strong>発信地点の残響（📡）</strong>だけが残ります。</li>
+      <li><strong>魚雷＆ソナー：</strong>魚雷は直線4〜5マス（発射ラインが露出）。ソナーは発信時点の全戦艦位置を探知し、敵には<strong>発信地点の残響（📡）</strong>だけが残ります。</li>
+      <li><strong>機雷（艦隊戦〜）：</strong>敵が移動して踏むまで残り続ける純粋な罠。海峡や補給港の周囲を封鎖できます。</li>
       <li><strong>爆雷の水柱（🌊）：</strong>戦艦が爆雷を落としたマスが2ターン残るため、「水柱のすぐ隣に戦艦がいる」と逆算できます！</li>
     </ul>`,
   modes: `
-    <span class="tag-sonar">⚓ 3つの戦闘規模（破綻防止ギミック入り）</span>
+    <span class="tag-sonar">⚓ 3つの戦闘規模</span>
     <ul>
-      <li><strong>標準戦（6×6 / 10〜20分）：</strong>2隻vs2隻・HP2。1ターン1隻行動。20手以降は広域エリア探知が発動。</li>
-      <li><strong>艦隊戦（8×8 / 30〜60分）：</strong>3隻vs3隻・1ターン2隻行動。<strong>島</strong>で射線を遮り、<strong>機雷</strong>と<strong>油膜（HP1艦の移動跡）</strong>で追い詰めます。</li>
-      <li><strong>総力戦（10×10 / 60〜120分）：</strong>5隻vs5隻・<strong>AP3ポイント制</strong>。島・浅瀬・<strong>補給港（HP4・修理＆破壊勝利）</strong>・1回限りの<strong>増援</strong>を駆使する本格戦略戦。数日に分けて遊ぶのもおすすめ！</li>
+      <li><strong>標準戦（6×6 / 10〜20分）：</strong>2隻vs2隻・HP2。1ターン1隻行動。純粋な心理戦を楽しめる基本モード。</li>
+      <li><strong>艦隊戦（8×8 / 30〜60分）：</strong>3隻vs3隻・1ターン2隻行動。<strong>島</strong>で射線を遮り、<strong>機雷（永続トラップ）</strong>と<strong>油膜（HP1艦の移動跡）</strong>で追い詰めます。</li>
+      <li><strong>総力戦（10×10 / 60〜120分）：</strong>5隻vs5隻・<strong>AP3ポイント制</strong>。島・浅瀬・<strong>補給港（HP4・修理＆破壊勝利）</strong>・1回限りの<strong>増援</strong>を駆使する本格戦略戦。</li>
     </ul>`,
   online: `
     <span class="tag-sonar">📡 2人対戦＆途中切断からの自動復帰</span>
     <ul>
       <li><strong>かんたん接続：</strong>親（ホスト）が4桁の部屋番号を決めて起動し、子（ゲスト）が同じ番号を入れるだけでリアルタイム対戦が始まります。</li>
-      <li><strong>切断・スリープに強い：</strong>毎ターン自動でスマホにセーブされます。LINEを見たりブラウザを閉じても、<strong>同じ部屋番号で入り直すだけ</strong>で最新の盤面が自動同期され、続きから再開できます。</li>
-      <li><strong>1台交代モード：</strong>スマホ1台を交互に渡して遊ぶオフラインモードも搭載（渡し時の画面隠し付き）。</li>
+      <li><strong>スリープ・切断からの自動復帰：</strong>毎ターン自動セーブされ、別アプリから戻ると自動で再接続＆最新盤面へ同期します。右上の通信バッジをタップして手動同期も可能。</li>
+      <li><strong>1台交代モード：</strong>スマホ1台を交互に渡して遊ぶオフラインモードも搭載。</li>
     </ul>`
 };
 
@@ -1119,33 +1045,39 @@ function vibrate(pattern) {
 // SETUP & RUNTIME STATE
 // ============================================================
 const uiSetup = {
-  playMode: 'cpu',      // 'cpu' | 'online' | 'pass'
-  difficulty: 'normal', // 'easy' | 'normal' | 'hard'
-  role: 'host',         // 'host' | 'guest'
+  playMode: 'cpu',
+  difficulty: 'normal',
+  role: 'host',
   roomCode: '0825',
-  scale: 'std',         // 'std' | 'fleet' | 'total'
-  side: 'bb'            // 'bb' | 'sub'
+  scale: 'std',
+  side: 'bb'
 };
 
-let G = null; // Authoritative game state (serializable)
+let G = null;
 
-// Local UI interaction state (not persisted)
 let localUI = {
   selectedShipId: null,
-  mode: 'idle', // 'idle' | 'move' | 'depth' | 'torp' | 'mine' | 'reinforce'
-  torpDir: null, // 'N'|'S'|'E'|'W'
+  mode: 'idle',
+  torpDir: null,
   deploySelectedId: null,
   cpuThinking: false,
-  passLocked: false
+  passLocked: false,
+  // Replay state
+  replayActive: false,
+  replayIdx: 0,
+  replayFilter: 'all', // 'all' | 'bb' | 'sub'
+  replayTimer: null,
+  gameOverShown: false
 };
 
-// PeerJS Networking state
 let net = {
   peer: null,
   conn: null,
   connected: false,
   role: null,
-  roomCode: null
+  roomCode: null,
+  retryTimer: null,
+  retryCount: 0
 };
 
 // ============================================================
@@ -1191,7 +1123,76 @@ function getModeCfg() {
 
 function addLog(text, cls = '') {
   G.logs.unshift({ ply: G.ply, text, cls });
-  if (G.logs.length > 60) G.logs.pop();
+  if (G.logs.length > 80) G.logs.pop();
+}
+
+function addIntelPing(viewerSide, x, y, hp, label, expireOffset = 1) {
+  if (!G.intelPings) G.intelPings = { bb: [], sub: [] };
+  // Replace any older ping at the exact same cell for cleanliness
+  G.intelPings[viewerSide] = G.intelPings[viewerSide].filter(p => !(p.x === x && p.y === y));
+  G.intelPings[viewerSide].push({
+    x, y, hp, label,
+    createdPly: G.ply,
+    expirePly: G.ply + expireOffset
+  });
+}
+
+// ============================================================
+// HISTORY RECORDING (FOR RESULT TRAJECTORY REPLAY)
+// ============================================================
+function snapshotShips() {
+  return G.ships.map(s => ({
+    id: s.id,
+    side: s.side,
+    short: s.short,
+    name: s.name,
+    x: s.x,
+    y: s.y,
+    hp: s.hp,
+    alive: s.alive,
+    surfaced: !!s.surfaced
+  }));
+}
+
+function ensureInitialHistory() {
+  if (!G.history) G.history = [];
+  if (G.history.length === 0) {
+    G.history.push({
+      ply: 0,
+      turnNum: 1,
+      actorSide: null,
+      label: '初期配置',
+      ships: snapshotShips(),
+      events: []
+    });
+  }
+}
+
+function recordTurnHistory(isFinal = false) {
+  ensureInitialHistory();
+  if (!G.turnEvents) G.turnEvents = [];
+  const last = G.history[G.history.length - 1];
+  if (last && last.ply === G.ply) {
+    // Update same-ply final frame if gameover occurred mid-turn
+    last.ships = snapshotShips();
+    last.events = last.events.concat(G.turnEvents);
+    if (isFinal) last.label = `T${G.turnNum} ${sideLabel(G.turnSide)} (決着)`;
+  } else {
+    G.history.push({
+      ply: G.ply,
+      turnNum: G.turnNum,
+      actorSide: G.turnSide,
+      label: isFinal ? `T${G.turnNum} ${sideLabel(G.turnSide)} (決着)` : `T${G.turnNum} ${sideLabel(G.turnSide)}`,
+      ships: snapshotShips(),
+      events: G.turnEvents.slice()
+    });
+  }
+  G.turnEvents = [];
+}
+
+function pushTurnEvent(ev) {
+  if (!G.turnEvents) G.turnEvents = [];
+  G.turnEvents.push(ev);
 }
 
 // ============================================================
@@ -1202,13 +1203,11 @@ function createNewGame(cfg) {
   const size = m.size;
   const terrain = Array.from({ length: size }, () => Array(size).fill(0));
 
-  // Place base for total mode (top middle for BB, tuned HP=4)
   let base = null;
   if (m.hasBase) {
     base = { x: Math.floor(size / 2), y: 0, hp: 4, maxHp: 4 };
   }
 
-  // Place islands in middle band
   let placed = 0, tries = 0;
   while (placed < m.islands && tries < 300) {
     tries++;
@@ -1224,7 +1223,6 @@ function createNewGame(cfg) {
     placed++;
   }
 
-  // Place shallows for total mode
   placed = 0; tries = 0;
   while (placed < m.shallows && tries < 300) {
     tries++;
@@ -1253,14 +1251,13 @@ function createNewGame(cfg) {
         maxBattery: side === 'sub' ? SUB_MAX_BATTERY : 0,
         surfaced: false,
         movedThisTurn: false,
-        actedThisTurn: false,
-        revealedUntilPly: -1
+        actedThisTurn: false
       });
     });
   });
 
   const state = {
-    version: 3,
+    version: 4,
     rev: 1,
     playMode: cfg.playMode,
     difficulty: cfg.difficulty,
@@ -1268,7 +1265,7 @@ function createNewGame(cfg) {
     roomCode: cfg.roomCode,
     scale: cfg.scale,
     mySide: cfg.side,
-    phase: 'deploy', // 'deploy' | 'battle' | 'gameover'
+    phase: 'deploy',
     ready: { bb: false, sub: false },
     turnSide: 'bb',
     turnNum: 1,
@@ -1280,16 +1277,19 @@ function createNewGame(cfg) {
     terrain,
     base,
     ships,
-    mines: [], // {id, side, x, y}
-    oilSpots: [], // {x, y, side, expirePly}
-    sonarEchoes: [], // v2: {x, y, expirePly} visible to BB
-    dcSplashes: [],  // v2: {x, y, expirePly} visible to Sub
-    markers: { bb: [], sub: [] }, // {x, y, kind:'hit'|'near'|'miss', expirePly}
-    torpAlerts: { bb: [], sub: [] }, // {cells:[{x,y}], dir, expirePly}
-    quadrantAlerts: { bb: [], sub: [] }, // {quad:0..3, expirePly}
+    mines: [], // Permanent pure traps until stepped on
+    oilSpots: [],
+    sonarEchoes: [],
+    dcSplashes: [],
+    // v4: Static snapshot intel pings (ZERO live-tracking leak!)
+    intelPings: { bb: [], sub: [] },
+    markers: { bb: [], sub: [] },
+    torpAlerts: { bb: [], sub: [] },
     winner: null,
     winReason: '',
     logs: [],
+    history: [],
+    turnEvents: [],
     aiBelief: null
   };
 
@@ -1345,7 +1345,7 @@ function autoDeploySide(state, side) {
 }
 
 // ============================================================
-// CORE RULES & MOVEMENT / ACTION LOGIC (v2)
+// CORE RULES & MOVEMENT / ACTION LOGIC (v4)
 // ============================================================
 function getValidMoveCells(ship) {
   const m = getModeCfg();
@@ -1434,7 +1434,6 @@ function canShipMove(ship) {
   const m = getModeCfg();
   if (m.useAP) return G.ap >= 1;
   if (G.activeShipId && G.activeShipId !== ship.id) return false;
-  // BB cannot move after attacking; Sub CAN (Hit & Run!)
   if (ship.side === 'bb' && ship.actedThisTurn) return false;
   return G.shipsActedCount < Math.min(m.actionsPerTurn, getAliveShips(ship.side).length);
 }
@@ -1483,6 +1482,7 @@ function checkWinCondition() {
   }
   if (G.phase === 'gameover') {
     addLog(`🏆 決着！ ${sideLabel(G.winner)}艦隊の勝利：${G.winReason}`, 'log-sonar');
+    recordTurnHistory(true);
   }
 }
 
@@ -1508,12 +1508,13 @@ function completeActiveShip() {
   return false;
 }
 
+// Returns { ok: boolean, turnEnded: boolean }
 function executeMove(shipId, tx, ty) {
   const ship = getShip(shipId);
-  if (!ship || !canShipMove(ship)) return false;
+  if (!ship || !canShipMove(ship)) return { ok: false, turnEnded: false };
   const m = getModeCfg();
   const valid = getValidMoveCells(ship).find(c => c.x === tx && c.y === ty);
-  if (!valid) return false;
+  if (!valid) return { ok: false, turnEnded: false };
 
   const oldX = ship.x, oldY = ship.y;
   let curX = oldX, curY = oldY;
@@ -1522,45 +1523,46 @@ function executeMove(shipId, tx, ty) {
     const nx = oldX + valid.dx * s;
     const ny = oldY + valid.dy * s;
 
-    // v3: Submerged pass-through! Collision ONLY if BB rams a SURFACED submarine!
+    // Collision ONLY if BB rams a SURFACED submarine
     if (ship.side === 'bb') {
       const enemySub = getShipAt(nx, ny, 'sub');
       if (enemySub && enemySub.surfaced) {
-        ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
         addLog(`💥 衝角突撃（ラム）！浮上中の敵潜(${coordStr(nx, ny)})に体当たりし1ダメージ！（戦艦は無傷・追撃可能）`, 'log-hit');
+        pushTurnEvent({ t: 'rm', x: nx, y: ny });
         damageShip(enemySub, 1, '戦艦の衝角突撃');
-        if (G.aiBelief && G.mySide === 'bb') G.aiBelief.grid[curY][curX] = 100;
         if (!enemySub.alive) {
-          // Sank the surfaced sub -> BB moves into the cell
           curX = nx; curY = ny;
           const mineIdx = G.mines.findIndex(mn => mn.side !== ship.side && mn.x === nx && mn.y === ny);
           if (mineIdx !== -1) {
             G.mines.splice(mineIdx, 1);
-            ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
             addLog(`💣 ${coordStr(nx, ny)}で機雷に触雷！1ダメージ＆位置露出！`, 'log-hit');
+            pushTurnEvent({ t: 'mn', x: nx, y: ny });
             damageShip(ship, 1, '機雷触雷');
+            addIntelPing(oppSide(ship.side), nx, ny, ship.hp, '触雷', 1);
             if (G.aiBelief && ship.side === G.mySide) G.aiBelief.grid[ny][nx] = 100;
           }
         }
+        addIntelPing('sub', curX, curY, ship.hp, '衝角', 1);
+        if (G.aiBelief && G.mySide === 'bb') G.aiBelief.grid[curY][curX] = 100;
         break;
       }
     }
 
     curX = nx; curY = ny;
 
-    // Enemy mine? (Triggers strictly on moving into the cell)
+    // Enemy mine? (Pure permanent trap — triggers on stepping into cell)
     const mineIdx = G.mines.findIndex(mn => mn.side !== ship.side && mn.x === nx && mn.y === ny);
     if (mineIdx !== -1) {
       G.mines.splice(mineIdx, 1);
-      ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
       addLog(`💣 ${coordStr(nx, ny)}で機雷に触雷！1ダメージ＆位置露出！`, 'log-hit');
+      pushTurnEvent({ t: 'mn', x: nx, y: ny });
       damageShip(ship, 1, '機雷触雷');
+      addIntelPing(oppSide(ship.side), nx, ny, ship.hp, '触雷', 1);
       if (G.aiBelief && ship.side === G.mySide) G.aiBelief.grid[ny][nx] = 100;
       break;
     }
   }
 
-  // Oil trail if damaged (HP == 1) in Fleet/Total modes
   if (m.hasOil && ship.alive && ship.hp === 1 && (curX !== oldX || curY !== oldY)) {
     G.oilSpots.push({ x: oldX, y: oldY, side: ship.side, expirePly: G.ply + 3 });
     addLog(`🛢️ ${coordStr(oldX, oldY)}に損傷艦の油膜が浮上...`, 'log-near');
@@ -1569,26 +1571,27 @@ function executeMove(shipId, tx, ty) {
   ship.x = curX;
   ship.y = curY;
   ship.movedThisTurn = true;
+  if (curX !== oldX || curY !== oldY) {
+    pushTurnEvent({ t: 'mv', side: ship.side, id: ship.id, x1: oldX, y1: oldY, x2: curX, y2: curY });
+  }
 
-  // v3: Submarine battery depletion -> Forced Surface on 3rd move!
+  // Submarine battery depletion -> Forced Surface on 3rd move!
   if (ship.alive && ship.side === 'sub') {
     ship.battery = Math.max(0, ship.battery - 1);
     if (ship.battery <= 0) {
       ship.surfaced = true;
-      ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 1);
       const bbAbove = getShipAt(ship.x, ship.y, 'bb');
       if (bbAbove) {
-        bbAbove.revealedUntilPly = Math.max(bbAbove.revealedUntilPly, G.ply + 2);
-        addLog(`💥 ${ship.name}が戦艦の真下(${coordStr(ship.x, ship.y)})で強制浮上し船底に激突！1ダメージ＆位置露出！`, 'log-hit');
+        addLog(`💥 ${ship.name}が戦艦の真下(${coordStr(ship.x, ship.y)})で強制浮上し船底に激突！1ダメージ！`, 'log-hit');
+        pushTurnEvent({ t: 'rm', x: ship.x, y: ship.y });
         damageShip(ship, 1, '戦艦直下での浮上衝突');
+        addIntelPing('sub', bbAbove.x, bbAbove.y, bbAbove.hp, '激突', 2);
       } else {
         addLog(`🔋 ${ship.name}がバッテリー切れで強制浮上！次の戦艦ターンに${coordStr(ship.x, ship.y)}が露出！`, 'log-hit');
         playTone('surface');
         vibrate([40, 30, 60]);
       }
-      if (G.aiBelief && G.mySide === 'sub') {
-        G.aiBelief.grid[ship.y][ship.x] = 100;
-      }
+      if (G.aiBelief && G.mySide === 'sub') G.aiBelief.grid[ship.y][ship.x] = 100;
     } else {
       playTone('click');
     }
@@ -1596,23 +1599,23 @@ function executeMove(shipId, tx, ty) {
     playTone('click');
   }
 
-  // Port dock exposes position
+  // Port dock exposes BB at port
   if (G.base && ship.side === 'bb' && ship.x === G.base.x && ship.y === G.base.y) {
-    ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
+    addIntelPing('sub', G.base.x, G.base.y, ship.hp, '入港', 1);
     addLog(`⚓ 戦艦が補給港(${coordStr(G.base.x, G.base.y)})に入港（位置露出）`, 'log-sys');
   }
 
   checkWinCondition();
 
+  let turnEnded = false;
   if (m.useAP) {
     G.ap -= 1;
-    if (G.phase === 'battle' && G.ap <= 0) finishTurn();
+    if (G.phase === 'battle' && G.ap <= 0) { finishTurn(); turnEnded = true; }
   } else {
     if (!ship.alive) {
       G.shipsActedCount++;
       G.activeShipId = null;
     } else if (ship.side === 'sub' && ship.actedThisTurn) {
-      // Sub attacked first, now finished Hit & Run move -> ship done!
       G.shipsActedCount++;
       G.activeShipId = null;
     } else {
@@ -1621,10 +1624,10 @@ function executeMove(shipId, tx, ty) {
 
     if (G.phase === 'battle') {
       const maxAct = Math.min(m.actionsPerTurn, getAliveShips(G.turnSide).length);
-      if (G.shipsActedCount >= maxAct) finishTurn();
+      if (G.shipsActedCount >= maxAct) { finishTurn(); turnEnded = true; }
     }
   }
-  return true;
+  return { ok: true, turnEnded };
 }
 
 function finalizeAction(ship) {
@@ -1632,38 +1635,38 @@ function finalizeAction(ship) {
   ship.actedThisTurn = true;
   if (m.useAP) {
     G.ap -= 1;
-    if (G.ap <= 0 && G.phase === 'battle') finishTurn();
+    if (G.ap <= 0 && G.phase === 'battle') { finishTurn(); return true; }
+    return false;
   } else {
-    // v2: If Sub acted BEFORE moving and still has valid escape cells, keep active for Hit & Run!
     if (ship.side === 'sub' && ship.alive && !ship.movedThisTurn && getValidMoveCells(ship).length > 0 && G.phase === 'battle') {
       G.activeShipId = ship.id;
-      return;
+      return false;
     }
     G.shipsActedCount++;
     G.activeShipId = null;
     const maxAct = Math.min(m.actionsPerTurn, getAliveShips(G.turnSide).length);
     if (G.shipsActedCount >= maxAct && G.phase === 'battle') {
       finishTurn();
+      return true;
     }
+    return false;
   }
 }
 
 function executeDepthCharge(shipId, tx, ty) {
   const ship = getShip(shipId);
-  if (!ship || ship.side !== 'bb' || !canShipAct(ship)) return false;
+  if (!ship || ship.side !== 'bb' || !canShipAct(ship)) return { ok: false, turnEnded: false };
   const valid = getDepthChargeCells(ship).some(c => c.x === tx && c.y === ty);
-  if (!valid) return false;
+  if (!valid) return { ok: false, turnEnded: false };
 
-  // v2: Depth charge water column stays visible to Submarine for 2 turns!
   G.dcSplashes.push({ x: tx, y: ty, expirePly: G.ply + 3 });
-  if (G.aiBelief && G.mySide === 'bb') {
-    aiObserveDCSplash(tx, ty);
-  }
+  if (G.aiBelief && G.mySide === 'bb') aiObserveDCSplash(tx, ty);
 
   const enemy = getShipAt(tx, ty, 'sub');
   const expirePly = G.ply + 4;
+  pushTurnEvent({ t: 'dc', x: tx, y: ty, hit: !!enemy });
+
   if (enemy) {
-    enemy.revealedUntilPly = Math.max(enemy.revealedUntilPly, G.ply + 1);
     G.markers.bb.push({ x: tx, y: ty, kind: 'hit', expirePly });
     addLog(`💥 爆雷(${coordStr(tx, ty)}) 直撃！敵潜水艦に1ダメージ！`, 'log-hit');
     damageShip(enemy, 1, '爆雷直撃');
@@ -1686,15 +1689,15 @@ function executeDepthCharge(shipId, tx, ty) {
   }
 
   checkWinCondition();
-  finalizeAction(ship);
-  return true;
+  const turnEnded = finalizeAction(ship);
+  return { ok: true, turnEnded };
 }
 
 function executeTorpedo(shipId, dir) {
   const ship = getShip(shipId);
-  if (!ship || ship.side !== 'sub' || !canShipAct(ship)) return false;
+  if (!ship || ship.side !== 'sub' || !canShipAct(ship)) return { ok: false, turnEnded: false };
   const line = getTorpedoLine(ship, dir);
-  if (line.length === 0) return false;
+  if (line.length === 0) return { ok: false, turnEnded: false };
 
   const dirNames = { N: '南から北へ', S: '北から南へ', E: '西から東へ', W: '東から西へ' };
   const lineLabel = (dir === 'N' || dir === 'S') ? `${COL_LABELS[ship.x]}列` : `${ship.y + 1}行`;
@@ -1717,11 +1720,11 @@ function executeTorpedo(shipId, dir) {
     }
   }
 
+  pushTurnEvent({ t: 'tp', x1: ship.x, y1: ship.y, cells: traveled.map(c => [c.x, c.y]), hit: !!hitTarget });
   G.torpAlerts.bb.push({ cells: traveled, dir, expirePly: G.ply + 2 });
 
   if (hitTarget && hitTarget.type === 'ship') {
     G.markers.sub.push({ x: hitPos.x, y: hitPos.y, kind: 'hit', expirePly: G.ply + 4 });
-    hitTarget.obj.revealedUntilPly = Math.max(hitTarget.obj.revealedUntilPly, G.ply + 1);
     addLog(`🚀 魚雷が${lineLabel}(${dirNames[dir]})を直進し、${coordStr(hitPos.x, hitPos.y)}の戦艦に命中！`, 'log-hit');
     damageShip(hitTarget.obj, 1, '魚雷命中');
   } else if (hitTarget && hitTarget.type === 'base') {
@@ -1742,21 +1745,24 @@ function executeTorpedo(shipId, dir) {
   }
 
   checkWinCondition();
-  finalizeAction(ship);
-  return true;
+  const turnEnded = finalizeAction(ship);
+  return { ok: true, turnEnded };
 }
 
 function executeSonar(shipId) {
   const ship = getShip(shipId);
-  if (!ship || ship.side !== 'sub' || !canShipAct(ship)) return false;
+  if (!ship || ship.side !== 'sub' || !canShipAct(ship)) return { ok: false, turnEnded: false };
 
-  // Reveal all BB to Sub; leave STATIC sonar echo for BB (Sub can still Hit & Run!)
+  // v4 FIX: Record STATIC snapshot of BB positions at THIS exact moment!
+  // On Sub's current turn (createdPly === G.ply), shown bright as '探知'.
+  // On subsequent turns (until G.ply + 2), shown dimmed as '旧位置' at the OLD cell — NEVER tracks BB's movement!
   getAliveShips('bb').forEach(b => {
-    b.revealedUntilPly = Math.max(b.revealedUntilPly, G.ply + 2);
+    addIntelPing('sub', b.x, b.y, b.hp, '探知', 2);
   });
   G.sonarEchoes.push({ x: ship.x, y: ship.y, expirePly: G.ply + 2 });
+  pushTurnEvent({ t: 'sn', x: ship.x, y: ship.y });
 
-  addLog(`📡 ソナー発信！全戦艦を探知！※${coordStr(ship.x, ship.y)}に残響（移動で離脱可能）`, 'log-sonar');
+  addLog(`📡 ソナー発信！現時点の全戦艦を探知！※${coordStr(ship.x, ship.y)}に残響（移動で離脱可能）`, 'log-sonar');
   playTone('sonar');
   vibrate([25, 40, 25]);
 
@@ -1768,46 +1774,45 @@ function executeSonar(shipId) {
     }
   }
 
-  finalizeAction(ship);
-  return true;
+  const turnEnded = finalizeAction(ship);
+  return { ok: true, turnEnded };
 }
 
 function executeMine(shipId, tx, ty) {
   const ship = getShip(shipId);
   const m = getModeCfg();
-  if (!m.hasMines || !ship || ship.minesLeft <= 0 || !canShipAct(ship)) return false;
+  if (!m.hasMines || !ship || ship.minesLeft <= 0 || !canShipAct(ship)) return { ok: false, turnEnded: false };
   const valid = getMineCells(ship).some(c => c.x === tx && c.y === ty);
-  if (!valid) return false;
+  if (!valid) return { ok: false, turnEnded: false };
 
   ship.minesLeft -= 1;
-  // v3: Pure trap — never instant-detonates on placement; triggers only when enemy moves into this cell!
   G.mines.push({ id: `m-${G.ply}-${tx}-${ty}`, side: ship.side, x: tx, y: ty });
   addLog(`🟣 ${sideLabel(ship.side)}が海域に機雷を敷設（残弾${ship.minesLeft}）`, 'log-sys');
   playTone('click');
 
-  finalizeAction(ship);
-  return true;
+  const turnEnded = finalizeAction(ship);
+  return { ok: true, turnEnded };
 }
 
 function executeRepair(shipId) {
   const ship = getShip(shipId);
-  if (!G.base || !ship || ship.side !== 'bb' || !canShipAct(ship)) return false;
-  if (ship.x !== G.base.x || ship.y !== G.base.y) return false;
+  if (!G.base || !ship || ship.side !== 'bb' || !canShipAct(ship)) return { ok: false, turnEnded: false };
+  if (ship.x !== G.base.x || ship.y !== G.base.y) return { ok: false, turnEnded: false };
 
   ship.hp = Math.min(ship.maxHp, ship.hp + 1);
   ship.minesLeft = Math.min(2, ship.minesLeft + 1);
-  ship.revealedUntilPly = Math.max(ship.revealedUntilPly, G.ply + 2);
+  addIntelPing('sub', G.base.x, G.base.y, ship.hp, '修理', 1);
   addLog(`🔧 ${ship.name}が補給港で応急修理！（HP:${ship.hp}/${ship.maxHp}・機雷補充）`, 'log-sonar');
   playTone('sonar');
-  finalizeAction(ship);
-  return true;
+  const turnEnded = finalizeAction(ship);
+  return { ok: true, turnEnded };
 }
 
 function executeReinforce(side, tx, ty) {
   const m = getModeCfg();
-  if (!m.hasReinforce || G.reinforceUsed[side] || G.ap < 2) return false;
+  if (!m.hasReinforce || G.reinforceUsed[side] || G.ap < 2) return { ok: false, turnEnded: false };
   const valid = getReinforceCells(side).some(c => c.x === tx && c.y === ty);
-  if (!valid) return false;
+  if (!valid) return { ok: false, turnEnded: false };
 
   G.reinforceUsed[side] = true;
   G.ap -= 2;
@@ -1826,18 +1831,22 @@ function executeReinforce(side, tx, ty) {
     maxBattery: side === 'sub' ? SUB_MAX_BATTERY : 0,
     surfaced: false,
     movedThisTurn: true,
-    actedThisTurn: true,
-    revealedUntilPly: G.ply + 1
+    actedThisTurn: true
   });
+  addIntelPing(oppSide(side), tx, ty, 2, '増援', 1);
   addLog(`🚁 ${sideLabel(side)}艦隊が増援艦を投入！`, 'log-sonar');
   playTone('sonar');
-  if (G.ap <= 0 && G.phase === 'battle') finishTurn();
-  return true;
+  let turnEnded = false;
+  if (G.ap <= 0 && G.phase === 'battle') { finishTurn(); turnEnded = true; }
+  return { ok: true, turnEnded };
 }
 
 function finishTurn() {
   if (G.phase !== 'battle') return;
   const m = getModeCfg();
+
+  // Save completed turn snapshot into history for Result Replay!
+  recordTurnHistory(false);
 
   G.turnSide = oppSide(G.turnSide);
   G.ply += 1;
@@ -1862,30 +1871,20 @@ function finishTurn() {
   G.activeShipId = null;
   G.ap = m.useAP ? m.apPerTurn : 0;
 
-  // Prune expired oil, markers, alerts, echoes, splashes
+  // Prune expired temporary markers (mines are permanent!)
   G.oilSpots = G.oilSpots.filter(o => o.expirePly >= G.ply);
   G.sonarEchoes = (G.sonarEchoes || []).filter(e => e.expirePly >= G.ply);
   G.dcSplashes = (G.dcSplashes || []).filter(s => s.expirePly >= G.ply);
+  if (G.intelPings) {
+    G.intelPings.bb = G.intelPings.bb.filter(p => p.expirePly >= G.ply);
+    G.intelPings.sub = G.intelPings.sub.filter(p => p.expirePly >= G.ply);
+  }
   G.markers.bb = G.markers.bb.filter(mk => mk.expirePly >= G.ply);
   G.markers.sub = G.markers.sub.filter(mk => mk.expirePly >= G.ply);
   G.torpAlerts.bb = G.torpAlerts.bb.filter(a => a.expirePly >= G.ply);
   G.torpAlerts.sub = G.torpAlerts.sub.filter(a => a.expirePly >= G.ply);
-  G.quadrantAlerts.bb = G.quadrantAlerts.bb.filter(a => a.expirePly >= G.ply);
-  G.quadrantAlerts.sub = G.quadrantAlerts.sub.filter(a => a.expirePly >= G.ply);
 
-  // Late-game boost
-  if (G.ply >= m.boostPly && (G.ply - m.boostPly) % 4 === 0) {
-    const half = Math.floor(m.size / 2);
-    ['bb', 'sub'].forEach(viewer => {
-      const quads = new Set();
-      getAliveShips(oppSide(viewer)).forEach(e => {
-        const q = (e.y < half ? 0 : 2) + (e.x < half ? 0 : 1);
-        quads.add(q);
-      });
-      quads.forEach(q => G.quadrantAlerts[viewer].push({ quad: q, expirePly: G.ply + 2 }));
-    });
-    addLog(`📡 終盤ブースト発動！燃料低下により敵艦の大まかな海域を広域探知！`, 'log-sonar');
-  }
+  // v4: Late-game quadrant boost removed!
 
   if (G.playMode === 'cpu' && G.aiBelief) {
     aiDiffuseBelief();
@@ -1904,7 +1903,7 @@ function finishTurn() {
 }
 
 // ============================================================
-// CPU AI ENGINE (EASY / NORMAL / HARD — v2 AWARE)
+// CPU AI ENGINE (EASY / NORMAL / HARD — v4)
 // ============================================================
 function initAIBelief() {
   const size = getModeCfg().size;
@@ -1941,23 +1940,13 @@ function aiDiffuseBelief() {
     }
   }
 
-  const cpuSide = oppSide(G.mySide);
   getAliveShips(playerSide).forEach(p => {
-    if (p.revealedUntilPly >= G.ply || p.surfaced) {
-      next[p.y][p.x] += 80;
-    }
+    if (p.surfaced) next[p.y][p.x] += 80;
   });
   G.oilSpots.filter(o => o.side === playerSide).forEach(o => {
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
       const nx = o.x + dx, ny = o.y + dy;
       if (inBounds(nx, ny, size) && G.terrain[ny][nx] !== 1) next[ny][nx] += 10;
-    }
-  });
-  G.quadrantAlerts[cpuSide].forEach(qa => {
-    const half = Math.floor(size / 2);
-    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-      const q = (y < half ? 0 : 2) + (x < half ? 0 : 1);
-      if (q === qa.quad && G.terrain[y][x] !== 1) next[y][x] *= 1.6;
     }
   });
 
@@ -2029,7 +2018,6 @@ function aiObserveTorpedo(subShip, dir, traveled) {
     const oy = traveled[0].y + dBack[1];
     if (inBounds(ox, oy, size)) {
       g[oy][ox] = 95;
-      // Sub might Hit & Run right after firing!
       if (!subShip.movedThisTurn) {
         [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(([dx, dy]) => {
           const nx = ox + dx, ny = oy + dy;
@@ -2058,7 +2046,7 @@ function maybeTriggerCPU() {
       if (G.phase === 'battle' && G.turnSide === cpuSide) finishTurn();
     }
     localUI.cpuThinking = false;
-    bumpAndSync();
+    renderAll();
   }, 650);
 }
 
@@ -2074,7 +2062,6 @@ function runCPUTurn(cpuSide) {
     return belief[y][x] + Math.random() * 3.5;
   };
 
-  // Prioritize surfaced sub if CPU is BB!
   let bestTarget = { x: Math.floor(m.size / 2), y: Math.floor(m.size / 2), score: -1 };
   const surfacedSubs = cpuSide === 'bb' ? getAliveShips('sub').filter(s => s.surfaced) : [];
   if (surfacedSubs.length > 0 && diff !== 'easy') {
@@ -2119,7 +2106,6 @@ function runCPUTurn(cpuSide) {
     }
 
     if (cpuSide === 'bb') {
-      // BB: Move -> Act
       if (canShipMove(ship)) {
         const moves = getValidMoveCells(ship);
         if (moves.length > 0) {
@@ -2130,12 +2116,8 @@ function runCPUTurn(cpuSide) {
             if (surfNow.length > 0 && diff !== 'easy') {
               const t0 = surfNow[0];
               const d = chebyshev(mv.x, mv.y, t0.x, t0.y);
-              if (mv.x === t0.x && mv.y === t0.y) {
-                sc += 130; // Option 2: Ram surfaced sub + follow-up DC!
-              } else {
-                sc -= d * 18;
-                if (d === 1) sc += 45;
-              }
+              if (mv.x === t0.x && mv.y === t0.y) sc += 130;
+              else { sc -= d * 18; if (d === 1) sc += 45; }
             } else {
               const onAlert = G.torpAlerts.bb.some(al => al.cells.some(c => c.x === mv.x && c.y === mv.y));
               if (onAlert && diff !== 'easy') sc -= 35;
@@ -2152,7 +2134,6 @@ function runCPUTurn(cpuSide) {
       }
 
       if (canShipAct(ship)) {
-        // Direct hit on surfaced sub (underneath or adjacent)?
         const surfAdj = getAliveShips('sub').find(e => e.surfaced && chebyshev(e.x, e.y, ship.x, ship.y) <= 1);
         if (surfAdj && diff !== 'easy') {
           executeDepthCharge(ship.id, surfAdj.x, surfAdj.y);
@@ -2189,7 +2170,6 @@ function runCPUTurn(cpuSide) {
         completeActiveShip();
       }
     } else {
-      // SUB: v2 Hit & Run capable!
       const evalTorp = s => {
         let bestDir = null, bestSc = -1;
         for (const d of ['N', 'S', 'E', 'W']) {
@@ -2206,23 +2186,16 @@ function runCPUTurn(cpuSide) {
       };
 
       const { bestDir: bd0, bestSc: bs0 } = evalTorp(ship);
-      const anyRevBB = getAliveShips('bb').some(b => b.revealedUntilPly >= G.ply);
-      const wantHitAndRun = diff !== 'easy' && canShipAct(ship) && !ship.movedThisTurn && (bs0 >= 58 || (!anyRevBB && bs0 < 42));
+      const anyFreshIntel = (G.intelPings?.sub || []).some(p => p.createdPly >= G.ply - 2);
+      const wantHitAndRun = diff !== 'easy' && canShipAct(ship) && !ship.movedThisTurn && (bs0 >= 58 || (!anyFreshIntel && bs0 < 42));
 
       if (wantHitAndRun) {
-        // ACT FIRST
-        if (bs0 >= 58 && bd0) {
-          executeTorpedo(ship.id, bd0);
-        } else if (!anyRevBB && Math.random() < 0.65) {
-          executeSonar(ship.id);
-        } else if (bd0) {
-          executeTorpedo(ship.id, bd0);
-        } else {
-          executeSonar(ship.id);
-        }
+        if (bs0 >= 58 && bd0) executeTorpedo(ship.id, bd0);
+        else if (!anyFreshIntel && Math.random() < 0.65) executeSonar(ship.id);
+        else if (bd0) executeTorpedo(ship.id, bd0);
+        else executeSonar(ship.id);
         if (G.phase !== 'battle' || G.turnSide !== cpuSide || !ship.alive) continue;
 
-        // THEN ESCAPE MOVE (unless battery==1 and Hard decides staying is safer when far from BB)
         if (canShipMove(ship)) {
           const moves = getValidMoveCells(ship);
           const distNow = chebyshev(ship.x, ship.y, bestTarget.x, bestTarget.y);
@@ -2236,7 +2209,7 @@ function runCPUTurn(cpuSide) {
               else if (d === 2) sc += 10;
               else sc += 22;
               if (mv.x !== bestTarget.x && mv.y !== bestTarget.y) sc += 15;
-              if (ship.battery === 1 && belief[mv.y][mv.x] > 45) sc -= 50; // Avoid surfacing right beneath BB!
+              if (ship.battery === 1 && belief[mv.y][mv.x] > 45) sc -= 50;
               if (sc > bestMvScore) { bestMvScore = sc; bestMove = mv; }
             }
             executeMove(ship.id, bestMove.x, bestMove.y);
@@ -2249,11 +2222,9 @@ function runCPUTurn(cpuSide) {
         continue;
       }
 
-      // Standard Move -> Act
       if (canShipMove(ship)) {
         const moves = getValidMoveCells(ship);
         const distNow = chebyshev(ship.x, ship.y, bestTarget.x, bestTarget.y);
-        // Save battery if battery==1 and already in good torpedo line
         const holdPos = diff === 'hard' && ship.battery === 1 && bs0 >= 50 && distNow >= 2;
         if (moves.length > 0 && !holdPos) {
           let bestMove = moves[0], bestMvScore = -1e9;
@@ -2277,35 +2248,30 @@ function runCPUTurn(cpuSide) {
       if (canShipAct(ship)) {
         const { bestDir, bestSc } = evalTorp(ship);
         const mineCells = m.hasMines && ship.minesLeft > 0 ? getMineCells(ship) : [];
-        const wantSonar = !anyRevBB && (
+        const wantSonar = !anyFreshIntel && (
           (diff === 'hard' && bestSc < 70 && Math.random() < 0.5) ||
           (diff === 'normal' && bestSc < 55 && Math.random() < 0.4) ||
           (diff === 'easy' && Math.random() < 0.25)
         );
-        if (wantSonar) {
-          executeSonar(ship.id);
-        } else if (mineCells.length > 0 && bestSc < 45 && Math.random() < 0.3) {
+        if (wantSonar) executeSonar(ship.id);
+        else if (mineCells.length > 0 && bestSc < 45 && Math.random() < 0.3) {
           const mc = mineCells[Math.floor(Math.random() * mineCells.length)];
           executeMine(ship.id, mc.x, mc.y);
-        } else if (bestDir) {
-          executeTorpedo(ship.id, bestDir);
-        } else {
-          executeSonar(ship.id);
-        }
-        // If sub still has active lock (held pos then acted), finalize
-        if (!m.useAP && G.activeShipId === ship.id) {
-          completeActiveShip();
-        }
+        } else if (bestDir) executeTorpedo(ship.id, bestDir);
+        else executeSonar(ship.id);
+
+        if (!m.useAP && G.activeShipId === ship.id) completeActiveShip();
       } else {
         if (!m.useAP && G.activeShipId === ship.id) completeActiveShip();
         else finishTurn();
       }
     }
   }
+  if (G.phase === 'gameover') saveGameLocal();
 }
 
 // ============================================================
-// PERSISTENCE (LOCAL STORAGE) & PEERJS ONLINE SYNC
+// PERSISTENCE & PEERJS ONLINE SYNC (WITH AUTO-RECONNECT)
 // ============================================================
 function saveGameLocal() {
   if (!G) return;
@@ -2347,7 +2313,27 @@ function sendNet(payload) {
   } catch (e) {}
 }
 
+function clearRetryTimer() {
+  if (net.retryTimer) {
+    clearTimeout(net.retryTimer);
+    net.retryTimer = null;
+  }
+}
+
+function scheduleGuestRetry() {
+  clearRetryTimer();
+  if (!G || G.playMode !== 'online' || G.role !== 'guest' || net.connected) return;
+  if (net.retryCount >= 12) return;
+  net.retryTimer = setTimeout(() => {
+    if (G && G.playMode === 'online' && G.role === 'guest' && !net.connected) {
+      net.retryCount++;
+      connectOnline('guest', G.roomCode, null, true);
+    }
+  }, 5000);
+}
+
 function closeNet() {
+  clearRetryTimer();
   try { if (net.conn) net.conn.close(); } catch (e) {}
   try { if (net.peer) net.peer.destroy(); } catch (e) {}
   net.peer = null;
@@ -2355,8 +2341,9 @@ function closeNet() {
   net.connected = false;
 }
 
-function connectOnline(role, roomCode, onReadyCb) {
+function connectOnline(role, roomCode, onReadyCb, isRetry = false) {
   closeNet();
+  if (!isRetry) net.retryCount = 0;
   net.role = role;
   net.roomCode = roomCode;
   updateConnBadge('接続中...', false);
@@ -2392,18 +2379,20 @@ function connectOnline(role, roomCode, onReadyCb) {
 
   peer.on('error', err => {
     console.warn('Peer error:', err);
-    updateConnBadge('切断・エラー', true);
+    updateConnBadge('切断・再接続タップ', true);
     if (err.type === 'unavailable-id') {
-      $('title-error').textContent = `部屋番号「${roomCode}」は既に使用中か直前の切断直後です。数秒待つか別の番号を試してください。`;
+      $('title-error').textContent = `部屋番号「${roomCode}」は直前の接続が残っている可能性があります。数秒待つか別の番号をお試しください。`;
     } else if (err.type === 'peer-unavailable') {
-      $('title-error').textContent = `部屋番号「${roomCode}」が見つかりません。親（ホスト）が先に部屋を開いているか確認してください。`;
+      $('title-error').textContent = `部屋番号「${roomCode}」が見つかりません。親（ホスト）が部屋を開いているか確認してください。`;
+      if (G && role === 'guest') scheduleGuestRetry();
     }
     renderAll();
   });
 
   peer.on('disconnected', () => {
     net.connected = false;
-    updateConnBadge('切断', true);
+    updateConnBadge('切断（タップ復帰）', true);
+    if (G && role === 'guest') scheduleGuestRetry();
     renderAll();
   });
 }
@@ -2412,6 +2401,8 @@ function setupConnHandlers(conn, onReadyCb) {
   net.conn = conn;
   conn.on('open', () => {
     net.connected = true;
+    net.retryCount = 0;
+    clearRetryTimer();
     $('title-error').textContent = '';
     updateConnBadge(`接続OK(${net.roomCode})`, false);
 
@@ -2453,6 +2444,7 @@ function setupConnHandlers(conn, onReadyCb) {
       if (G.ready.bb && G.ready.sub) {
         G.phase = 'battle';
         G.turnSide = 'bb';
+        ensureInitialHistory();
         addLog('⚓ 両軍配置完了！海戦開始！', 'log-sonar');
         if (G.role === 'host') {
           G.rev = (G.rev || 0) + 1;
@@ -2471,7 +2463,8 @@ function setupConnHandlers(conn, onReadyCb) {
 
   conn.on('close', () => {
     net.connected = false;
-    updateConnBadge('切断（復帰可）', true);
+    updateConnBadge('切断（タップ復帰）', true);
+    if (G && G.role === 'guest') scheduleGuestRetry();
     renderAll();
   });
 }
@@ -2491,6 +2484,7 @@ function applyRemoteState(remote, hostSide) {
 
   if (G.phase === 'deploy' && G.ready.bb && G.ready.sub) {
     G.phase = 'battle';
+    ensureInitialHistory();
     addLog('⚓ 両軍配置完了！戦闘開始！', 'log-sonar');
   }
   localUI.selectedShipId = null;
@@ -2509,13 +2503,144 @@ function updateConnBadge(text, isOffline) {
   el.classList.toggle('offline', !!isOffline);
 }
 
+// Auto-reconnect when returning from sleep / another app (LINE etc.)
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && G && G.playMode === 'online' && G.phase !== 'gameover' && !net.connected) {
+    setTimeout(() => {
+      if (G && G.playMode === 'online' && !net.connected) {
+        connectOnline(G.role, G.roomCode, null, false);
+      }
+    }, 500);
+  }
+});
+
+// ============================================================
+// REPLAY / TRAJECTORY SVG RENDERER
+// ============================================================
+function stopReplayTimer() {
+  if (localUI.replayTimer) {
+    clearInterval(localUI.replayTimer);
+    localUI.replayTimer = null;
+  }
+  const pb = $('btn-rep-play');
+  if (pb) pb.textContent = '▶ 再生';
+}
+
+function enterReplayMode(startAtEnd = true) {
+  if (!G || !G.history || G.history.length === 0) return;
+  stopReplayTimer();
+  localUI.replayActive = true;
+  localUI.replayFilter = 'all';
+  localUI.replayIdx = startAtEnd ? G.history.length - 1 : 0;
+  document.querySelectorAll('#replay-filters .filter-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.filter === 'all');
+  });
+  closeModal();
+  renderAll();
+}
+
+function renderReplaySVG() {
+  const svg = $('board-svg');
+  if (!G || !localUI.replayActive || !G.history || G.history.length === 0) {
+    svg.classList.add('hidden');
+    svg.innerHTML = '';
+    return;
+  }
+  svg.classList.remove('hidden');
+  const size = getModeCfg().size;
+  const vb = 600;
+  const step = vb / size;
+  const idx = Math.max(0, Math.min(localUI.replayIdx, G.history.length - 1));
+  const filter = localUI.replayFilter;
+
+  // Build per-ship coordinate sequences from frame 0..idx
+  const shipPaths = new Map(); // id -> { side, color, offset, pts: [{x,y,ply,alive}] }
+  const sideIdxCount = { bb: 0, sub: 0 };
+
+  for (let f = 0; f <= idx; f++) {
+    const frame = G.history[f];
+    (frame.ships || []).forEach(s => {
+      if (filter !== 'all' && s.side !== filter) return;
+      if (!shipPaths.has(s.id)) {
+        const si = sideIdxCount[s.side]++;
+        const colors = s.side === 'bb' ? BB_TRACK_COLORS : SUB_TRACK_COLORS;
+        // Slight per-ship offset so overlapping lines remain distinguishable
+        const offsets = [[-6, -6], [6, 6], [-6, 6], [6, -6], [0, -8], [0, 8]];
+        const off = offsets[(si + (s.side === 'sub' ? 1 : 0)) % offsets.length];
+        shipPaths.set(s.id, { side: s.side, color: colors[si % colors.length], off, pts: [] });
+      }
+      const entry = shipPaths.get(s.id);
+      const lastPt = entry.pts[entry.pts.length - 1];
+      if (!lastPt || lastPt.x !== s.x || lastPt.y !== s.y) {
+        entry.pts.push({ x: s.x, y: s.y, ply: frame.ply, alive: s.alive });
+      }
+    });
+  }
+
+  let out = `<defs>
+    <marker id="arr-bb" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-sub" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>`;
+
+  const cx = (x, ox) => x * step + step / 2 + ox;
+  const cy = (y, oy) => y * step + step / 2 + oy;
+
+  // Draw historical polylines
+  shipPaths.forEach(entry => {
+    const { side, color, off, pts } = entry;
+    if (pts.length === 0) return;
+    const [ox, oy] = off;
+    const dash = side === 'sub' ? 'stroke-dasharray="7 4"' : '';
+
+    if (pts.length >= 2) {
+      const d = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${cx(p.x, ox).toFixed(1)} ${cy(p.y, oy).toFixed(1)}`).join(' ');
+      out += `<path d="${d}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" ${dash} marker-end="url(#${side === 'bb' ? 'arr-bb' : 'arr-sub'})"/>`;
+    }
+    // Start marker (small ring)
+    const p0 = pts[0];
+    out += `<circle cx="${cx(p0.x, ox).toFixed(1)}" cy="${cy(p0.y, oy).toFixed(1)}" r="5" fill="${color}" stroke="#07111d" stroke-width="2" opacity="0.9"/>`;
+    // Intermediate waypoints
+    for (let i = 1; i < pts.length - 1; i++) {
+      out += `<circle cx="${cx(pts[i].x, ox).toFixed(1)}" cy="${cy(pts[i].y, oy).toFixed(1)}" r="2.6" fill="${color}" opacity="0.8"/>`;
+    }
+  });
+
+  // Draw current frame's combat events (torpedo beam, depth charge ring, sonar wave, explosion)
+  const curFrame = G.history[idx];
+  (curFrame.events || []).forEach(ev => {
+    if (ev.t === 'tp' && ev.cells && ev.cells.length > 0) {
+      const last = ev.cells[ev.cells.length - 1];
+      out += `<line x1="${cx(ev.x1, 0)}" y1="${cy(ev.y1, 0)}" x2="${cx(last[0], 0)}" y2="${cy(last[1], 0)}" stroke="#fde047" stroke-width="4" stroke-dasharray="6 3" opacity="0.95"/>`;
+      if (ev.hit) {
+        out += `<circle cx="${cx(last[0], 0)}" cy="${cy(last[1], 0)}" r="${step * 0.36}" fill="rgba(248,113,113,0.4)" stroke="#f87171" stroke-width="3"/>`;
+      }
+    } else if (ev.t === 'dc') {
+      out += `<circle cx="${cx(ev.x, 0)}" cy="${cy(ev.y, 0)}" r="${step * 0.34}" fill="${ev.hit ? 'rgba(248,113,113,0.45)' : 'rgba(56,189,248,0.28)'}" stroke="${ev.hit ? '#f87171' : '#38bdf8'}" stroke-width="3"/>`;
+    } else if (ev.t === 'sn') {
+      out += `<circle cx="${cx(ev.x, 0)}" cy="${cy(ev.y, 0)}" r="${step * 0.44}" fill="none" stroke="#2ee6a6" stroke-width="3" stroke-dasharray="5 3"/>`;
+    } else if (ev.t === 'mn' || ev.t === 'rm') {
+      out += `<circle cx="${cx(ev.x, 0)}" cy="${cy(ev.y, 0)}" r="${step * 0.38}" fill="rgba(248,113,113,0.45)" stroke="#fde047" stroke-width="3"/>`;
+    }
+  });
+
+  svg.innerHTML = out;
+}
+
 // ============================================================
 // RENDERING
 // ============================================================
 function showScreen(name) {
   $('screen-title').classList.toggle('hidden', name !== 'title');
   $('screen-game').classList.toggle('hidden', name !== 'game');
-  if (name === 'title') renderResumeBanner();
+  if (name === 'title') {
+    stopReplayTimer();
+    localUI.replayActive = false;
+    renderResumeBanner();
+  }
 }
 
 function renderResumeBanner() {
@@ -2596,11 +2721,8 @@ function renderAll() {
     chip.innerHTML = `<span>${s.name}</span><span class="hp-hearts">${hearts}</span>${batHtml}${m.hasMines ? `<span style="color:var(--mine);font-size:10px;">💣${s.minesLeft}</span>` : ''}`;
     chip.onclick = () => {
       if (!isMyControl() || !s.alive) return;
-      if (G.phase === 'deploy') {
-        localUI.deploySelectedId = s.id;
-      } else {
-        selectShipForBattle(s.id);
-      }
+      if (G.phase === 'deploy') localUI.deploySelectedId = s.id;
+      else selectShipForBattle(s.id);
       renderAll();
     };
     chipsEl.appendChild(chip);
@@ -2608,21 +2730,36 @@ function renderAll() {
 
   renderPrompt(viewer);
   renderBoard(viewer);
+  renderReplaySVG();
   renderControls(viewer);
 
-  // Logs
+  // Logs (in replay mode, highlight logs up to current replay frame!)
   const logEl = $('log-box');
-  logEl.innerHTML = G.logs.slice(0, 20).map(l =>
-    `<div class="log-entry ${l.cls}">[手${l.ply}] ${l.text}</div>`
-  ).join('') || '<div class="log-entry">戦闘ログがここに表示されます。</div>';
+  if (localUI.replayActive && G.history && G.history.length > 0) {
+    const curPly = G.history[Math.min(localUI.replayIdx, G.history.length - 1)].ply;
+    const filtered = G.logs.filter(l => l.ply <= curPly);
+    logEl.innerHTML = filtered.slice(0, 20).map(l =>
+      `<div class="log-entry ${l.cls}">[手${l.ply}] ${l.text}</div>`
+    ).join('') || '<div class="log-entry">初期配置時点（戦闘開始前）</div>';
+  } else {
+    logEl.innerHTML = G.logs.slice(0, 20).map(l =>
+      `<div class="log-entry ${l.cls}">[手${l.ply}] ${l.text}</div>`
+    ).join('') || '<div class="log-entry">戦闘ログがここに表示されます。</div>';
+  }
 
-  if (G.phase === 'gameover' && $('modal-overlay').classList.contains('hidden')) {
+  if (G.phase === 'gameover' && !localUI.gameOverShown) {
+    localUI.gameOverShown = true;
     showGameOverModal();
   }
 }
 
 function renderPrompt(viewer) {
   const el = $('prompt-bar');
+  if (localUI.replayActive && G.history && G.history.length > 0) {
+    const frame = G.history[Math.min(localUI.replayIdx, G.history.length - 1)];
+    el.innerHTML = `🎞 <strong>リプレイ中：${frame.label}</strong>（青実線＝戦艦の航跡 / 黄点線＝潜水艦の航跡）`;
+    return;
+  }
   if (G.phase === 'deploy') {
     if (G.ready[viewer]) {
       el.textContent = G.playMode === 'online'
@@ -2665,7 +2802,7 @@ function renderPrompt(viewer) {
       ? `${ship.name}：黄色の射線を確認し、「魚雷発射」を押すか同じラインを再タップ！`
       : `${ship.name}：魚雷を撃つ方向（上下左右の黄色マス）をタップしてください。`;
   } else if (localUI.mode === 'mine') {
-    el.textContent = `${ship.name}：紫の隣接マスをタップして機雷を敷設！`;
+    el.textContent = `${ship.name}：紫の隣接マスをタップして機雷を敷設！（敵が踏むまで永続）`;
   } else {
     el.textContent = `${ship.name}を選択中：下のボタンから行動を選んでください。`;
   }
@@ -2679,6 +2816,54 @@ function renderBoard(viewer) {
   grid.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
   grid.innerHTML = '';
 
+  // Special clean renderer for Replay Mode (shows BOTH sides at selected history frame!)
+  if (localUI.replayActive && G.history && G.history.length > 0) {
+    const frame = G.history[Math.min(localUI.replayIdx, G.history.length - 1)];
+    const fShips = frame.ships || [];
+    const filter = localUI.replayFilter;
+
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell' + ((x + y) % 2 === 1 ? ' alt' : '');
+        const ter = G.terrain[y][x];
+        if (ter === 1) cell.classList.add('island');
+        if (ter === 2) cell.classList.add('shallow');
+
+        const coord = document.createElement('span');
+        coord.className = 'cell-coord';
+        coord.textContent = coordStr(x, y);
+        cell.appendChild(coord);
+
+        if (ter === 1) cell.insertAdjacentHTML('beforeend', '<span class="island-icon">⛰️</span>');
+        else if (ter === 2) cell.insertAdjacentHTML('beforeend', '<span class="shallow-tag">浅</span>');
+
+        if (G.base && G.base.x === x && G.base.y === y) {
+          cell.insertAdjacentHTML('beforeend', `<div class="base-icon">⚓<span>${G.base.hp}</span></div>`);
+        }
+
+        const here = fShips.filter(s => s.x === x && s.y === y && (filter === 'all' || s.side === filter));
+        if (here.length > 0) {
+          const primary = here.find(s => s.alive) || here[0];
+          const u = document.createElement('div');
+          u.className = `unit-badge ${primary.side === 'bb' ? 'unit-bb' : 'unit-sub'}` + (!primary.alive ? ' unit-sunk' : '');
+          u.innerHTML = `<span>${primary.alive ? primary.short : '💀'}</span><span class="unit-meta">${primary.alive ? '♥' + primary.hp : '撃沈'}</span>`;
+          cell.appendChild(u);
+          const secondary = here.find(s => s.id !== primary.id && s.alive);
+          if (secondary) {
+            const ov = document.createElement('div');
+            ov.className = 'overlap-enemy';
+            ov.textContent = `${secondary.side === 'bb' ? '戦' : '潜'}${secondary.short}`;
+            cell.appendChild(ov);
+          }
+        }
+        grid.appendChild(cell);
+      }
+    }
+    return;
+  }
+
+  // Normal Deploy / Battle / GameOver rendering
   const selShip = getShip(G.phase === 'deploy' ? localUI.deploySelectedId : localUI.selectedShipId);
 
   const hlMove = new Set();
@@ -2692,9 +2877,7 @@ function renderBoard(viewer) {
       const { minY, maxY } = getDeployRows(viewer, size);
       for (let y = minY; y <= maxY; y++) {
         for (let x = 0; x < size; x++) {
-          if (isValidDeployCell(G, viewer, x, y, localUI.deploySelectedId)) {
-            hlMove.add(`${x},${y}`);
-          }
+          if (isValidDeployCell(G, viewer, x, y, localUI.deploySelectedId)) hlMove.add(`${x},${y}`);
         }
       }
     } else if (G.phase === 'battle') {
@@ -2722,9 +2905,6 @@ function renderBoard(viewer) {
   const torpAlertSet = new Set();
   (G.torpAlerts[viewer] || []).forEach(al => al.cells.forEach(c => torpAlertSet.add(`${c.x},${c.y}`)));
 
-  const quadSet = new Set((G.quadrantAlerts[viewer] || []).map(q => q.quad));
-  const half = Math.floor(size / 2);
-
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const key = `${x},${y}`;
@@ -2735,10 +2915,7 @@ function renderBoard(viewer) {
       if (ter === 1) cell.classList.add('island');
       if (ter === 2) cell.classList.add('shallow');
 
-      const q = (y < half ? 0 : 2) + (x < half ? 0 : 1);
-      if (quadSet.has(q) && ter !== 1) cell.classList.add('hl-quadrant');
       if (torpAlertSet.has(key)) cell.classList.add('hl-torp-alert');
-
       if (hlMove.has(key)) cell.classList.add('hl-move');
       if (hlAtk.has(key)) cell.classList.add('hl-attack');
       if (hlMine.has(key)) cell.classList.add('hl-mine');
@@ -2751,60 +2928,26 @@ function renderBoard(viewer) {
       coord.textContent = coordStr(x, y);
       cell.appendChild(coord);
 
-      if (ter === 1) {
-        const isl = document.createElement('span');
-        isl.className = 'island-icon';
-        isl.textContent = '⛰️';
-        cell.appendChild(isl);
-      } else if (ter === 2) {
-        const sh = document.createElement('span');
-        sh.className = 'shallow-tag';
-        sh.textContent = '浅';
-        cell.appendChild(sh);
-      }
+      if (ter === 1) cell.insertAdjacentHTML('beforeend', '<span class="island-icon">⛰️</span>');
+      else if (ter === 2) cell.insertAdjacentHTML('beforeend', '<span class="shallow-tag">浅</span>');
 
       if (G.base && G.base.x === x && G.base.y === y) {
-        const b = document.createElement('div');
-        b.className = 'base-icon';
-        b.innerHTML = `⚓<span>${G.base.hp}</span>`;
-        cell.appendChild(b);
+        cell.insertAdjacentHTML('beforeend', `<div class="base-icon">⚓<span>${G.base.hp}</span></div>`);
       }
 
-      // Friendly mines
       const myMine = G.mines.find(mn => mn.side === viewer && mn.x === x && mn.y === y);
-      if (myMine) {
-        const mn = document.createElement('span');
-        mn.className = 'marker-mine';
-        mn.textContent = '🟣';
-        cell.appendChild(mn);
-      }
+      if (myMine) cell.insertAdjacentHTML('beforeend', '<span class="marker-mine">🟣</span>');
 
-      // Oil spots
       const oil = G.oilSpots.find(o => o.x === x && o.y === y);
-      if (oil) {
-        const ol = document.createElement('span');
-        ol.className = 'marker-oil';
-        ol.textContent = '🛢️';
-        cell.appendChild(ol);
-      }
+      if (oil) cell.insertAdjacentHTML('beforeend', '<span class="marker-oil">🛢️</span>');
 
-      // v2: Sonar Echo marker (visible to BB)
       if (viewer === 'bb' && (G.sonarEchoes || []).some(e => e.x === x && e.y === y)) {
-        const ec = document.createElement('div');
-        ec.className = 'marker';
-        ec.innerHTML = '<div class="marker-echo">📡</div>';
-        cell.appendChild(ec);
+        cell.insertAdjacentHTML('beforeend', '<div class="marker"><div class="marker-echo">📡</div></div>');
       }
-
-      // v2: Depth Charge water splash marker (visible to Sub)
       if (viewer === 'sub' && (G.dcSplashes || []).some(sp => sp.x === x && sp.y === y)) {
-        const spEl = document.createElement('div');
-        spEl.className = 'marker';
-        spEl.innerHTML = '<div class="marker-splash">🌊</div>';
-        cell.appendChild(spEl);
+        cell.insertAdjacentHTML('beforeend', '<div class="marker"><div class="marker-splash">🌊</div></div>');
       }
 
-      // Intel markers (hit / near / miss)
       const mkList = (G.markers[viewer] || []).filter(mk => mk.x === x && mk.y === y);
       if (mkList.length > 0) {
         const latest = mkList[mkList.length - 1];
@@ -2816,10 +2959,21 @@ function renderBoard(viewer) {
         cell.appendChild(mkEl);
       }
 
-      // Ships (v3: BB & submerged Sub can share a cell; show overlap badge if enemy is visible!)
+      // v4 LEAK-FREE VISIBILITY:
+      // Live enemy ship is ONLY shown if:
+      //  1) Game Over
+      //  2) Surfaced Submarine (cleared BEFORE Sub's turn starts, so Sub's move never leaks!)
+      //  3) BB currently docked at Port on Sub's turn (never flickers mid-BB-turn!)
+      // All other intel (Sonar / Mine / Ram / Reinforce) uses STATIC snapshot intelPings!
       const myShip = getShipAt(x, y, viewer);
       const enShip = getShipAt(x, y, oppSide(viewer));
-      const enVisible = enShip && (G.phase === 'gameover' || enShip.revealedUntilPly >= G.ply || enShip.surfaced);
+      const enLiveVisible = enShip && (
+        G.phase === 'gameover' ||
+        enShip.surfaced ||
+        (G.base && enShip.side === 'bb' && enShip.x === G.base.x && enShip.y === G.base.y && G.turnSide !== 'bb')
+      );
+      const ping = !enLiveVisible ? (G.intelPings?.[viewer] || []).find(p => p.x === x && p.y === y) : null;
+      const pingIsFresh = ping && (ping.createdPly === G.ply || (ping.createdPly === G.ply - 1 && G.turnSide === viewer && ping.label !== '探知'));
 
       if (myShip) {
         const u = document.createElement('div');
@@ -2831,16 +2985,27 @@ function renderBoard(viewer) {
           : `♥${myShip.hp}`;
         u.innerHTML = `<span>${myShip.short}</span><span class="unit-meta">${subMeta}</span>`;
         cell.appendChild(u);
-        if (enVisible) {
+
+        if (enLiveVisible) {
           const ov = document.createElement('div');
           ov.className = 'overlap-enemy';
           ov.textContent = `${enShip.surfaced ? '浮上' : '敵'}♥${enShip.hp}`;
           cell.appendChild(ov);
+        } else if (ping) {
+          const ov = document.createElement('div');
+          ov.className = 'overlap-enemy' + (pingIsFresh ? '' : ' ghost');
+          ov.textContent = pingIsFresh ? `${ping.label}♥${ping.hp}` : '旧位置';
+          cell.appendChild(ov);
         }
-      } else if (enVisible) {
+      } else if (enLiveVisible) {
         const u = document.createElement('div');
         u.className = 'unit-badge unit-enemy' + (enShip.surfaced ? ' surfaced-enemy' : '');
         u.innerHTML = `<span>${enShip.surfaced ? '浮上' : '敵'}</span><span class="unit-meta">♥${enShip.hp}</span>`;
+        cell.appendChild(u);
+      } else if (ping) {
+        const u = document.createElement('div');
+        u.className = pingIsFresh ? 'unit-badge unit-enemy' : 'unit-badge unit-ghost';
+        u.innerHTML = `<span>${pingIsFresh ? ping.label : '旧位置'}</span><span class="unit-meta">${pingIsFresh ? '♥' + ping.hp : '残影'}</span>`;
         cell.appendChild(u);
       }
 
@@ -2854,15 +3019,29 @@ function renderControls(viewer) {
   const cDeploy = $('ctrl-deploy');
   const cBattle = $('ctrl-battle');
   const cWait = $('ctrl-wait');
+  const cReplay = $('ctrl-replay');
 
   cDeploy.classList.add('hidden');
   cBattle.classList.add('hidden');
   cWait.classList.add('hidden');
+  cReplay.classList.add('hidden');
 
   if (G.phase === 'gameover') {
-    cWait.classList.remove('hidden');
-    $('wait-msg').innerHTML = `<strong style="color:var(--sonar);">決着しました！</strong>`;
-    $('btn-reconnect').classList.add('hidden');
+    if (localUI.replayActive && G.history && G.history.length > 0) {
+      cReplay.classList.remove('hidden');
+      const maxIdx = G.history.length - 1;
+      const curIdx = Math.max(0, Math.min(localUI.replayIdx, maxIdx));
+      const slider = $('replay-slider');
+      slider.max = String(maxIdx);
+      slider.value = String(curIdx);
+      $('replay-step-label').textContent = `${G.history[curIdx].label} (${curIdx}/${maxIdx})`;
+    } else {
+      cWait.classList.remove('hidden');
+      $('wait-msg').innerHTML = `<button class="btn btn-primary btn-sm" id="btn-open-replay-inline">🎞 動きの軌跡・リプレイを見る</button>`;
+      $('btn-reconnect').classList.add('hidden');
+      const rb = $('btn-open-replay-inline');
+      if (rb) rb.onclick = () => enterReplayMode(true);
+    }
     return;
   }
 
@@ -2901,10 +3080,7 @@ function renderControls(viewer) {
     btnsEl.appendChild(b);
   };
 
-  // Move button
-  const moveSub = viewer === 'bb'
-    ? '1〜2マス'
-    : (ship ? `1マス (🔋${ship.battery})` : '1マス');
+  const moveSub = viewer === 'bb' ? '1〜2マス' : (ship ? `1マス (🔋${ship.battery})` : '1マス');
   addActBtn('🧭 移動', moveSub, 'move', !canShipMove(ship), () => {
     localUI.mode = 'move';
     localUI.torpDir = null;
@@ -2925,7 +3101,8 @@ function renderControls(viewer) {
     if (m.hasBase) {
       const docked = ship && G.base && ship.x === G.base.x && ship.y === G.base.y;
       addActBtn('🔧 港修理', 'HP+1/機雷', 'repair', !docked || !canShipAct(ship), () => {
-        if (executeRepair(ship.id)) bumpAndSync();
+        const res = executeRepair(ship.id);
+        if (res.ok && !res.turnEnded) bumpAndSync();
       });
     }
   } else {
@@ -2934,16 +3111,19 @@ function renderControls(viewer) {
       localUI.torpDir = null;
       renderAll();
     });
-    addActBtn('📡 ソナー', '全探知/残響', 'sonar', !canShipAct(ship), () => {
-      if (confirm('ソナーを発信しますか？\n敵戦艦の位置が全て分かりますが、このマスにソナー残響（📡）が残ります。\n（まだ移動していなければ発信後に1マス離脱できます）')) {
-        if (executeSonar(ship.id)) {
-          if (G.phase === 'battle' && G.turnSide === viewer && ship.alive && canShipMove(ship)) {
-            localUI.mode = 'move';
-          } else {
-            localUI.mode = 'idle';
-            localUI.selectedShipId = null;
+    addActBtn('📡 ソナー', '現位置探知', 'sonar', !canShipAct(ship), () => {
+      if (confirm('ソナーを発信しますか？\n現時点の全戦艦位置が分かりますが、このマスにソナー残響（📡）が残ります。\n（まだ移動していなければ発信後に1マス離脱できます）')) {
+        const res = executeSonar(ship.id);
+        if (res.ok) {
+          if (!res.turnEnded) {
+            if (G.phase === 'battle' && G.turnSide === viewer && ship.alive && canShipMove(ship)) {
+              localUI.mode = 'move';
+            } else {
+              localUI.mode = 'idle';
+              localUI.selectedShipId = null;
+            }
+            bumpAndSync();
           }
-          bumpAndSync();
         }
       }
     });
@@ -2963,11 +3143,9 @@ function renderControls(viewer) {
     });
   }
 
-  // Torpedo confirm button
   const fireBtn = $('btn-fire-torp');
   fireBtn.classList.toggle('hidden', !(localUI.mode === 'torp' && localUI.torpDir && ship));
 
-  // Stay / finish active ship button (great for Sub Hit&Run battery conservation or BB move-only)
   const stayBtn = $('btn-stay-done');
   const showStay = !m.useAP && G.activeShipId && ship && G.activeShipId === ship.id;
   stayBtn.classList.toggle('hidden', !showStay);
@@ -2978,7 +3156,7 @@ function renderControls(viewer) {
   }
 
   if (G.playMode === 'online' && !net.connected) {
-    $('prompt-bar').innerHTML = '⚠️ 通信が切断されています。上のメニューまたは「再接続」から復帰できます。';
+    $('prompt-bar').innerHTML = '⚠️ 通信が切断されています。右上の赤いバッジをタップして再接続できます。';
   }
 }
 
@@ -3004,7 +3182,7 @@ function afterSubActionUI(ship, viewer) {
   localUI.torpDir = null;
   if (G.phase === 'battle' && G.turnSide === viewer && ship && ship.alive && canShipMove(ship)) {
     localUI.selectedShipId = ship.id;
-    localUI.mode = 'move'; // Auto-prompt Hit & Run escape!
+    localUI.mode = 'move';
   } else {
     localUI.mode = 'idle';
     localUI.selectedShipId = null;
@@ -3012,10 +3190,9 @@ function afterSubActionUI(ship, viewer) {
 }
 
 function onCellClick(x, y) {
-  if (!G || !isMyControl()) return;
+  if (!G || !isMyControl() || localUI.replayActive) return;
   const viewer = getViewerSide();
 
-  // DEPLOY PHASE
   if (G.phase === 'deploy') {
     const clickedShip = getShipAt(x, y, viewer);
     if (clickedShip) {
@@ -3037,15 +3214,15 @@ function onCellClick(x, y) {
   if (G.phase !== 'battle') return;
 
   if (localUI.mode === 'reinforce') {
-    if (executeReinforce(viewer, x, y)) {
+    const res = executeReinforce(viewer, x, y);
+    if (res.ok) {
       localUI.mode = 'idle';
-      bumpAndSync();
+      if (!res.turnEnded) bumpAndSync();
     }
     return;
   }
 
   const selShip = getShip(localUI.selectedShipId);
-
   const clickedFriendly = getShipAt(x, y, viewer);
   if (clickedFriendly && localUI.mode !== 'depth' && localUI.mode !== 'torp') {
     selectShipForBattle(clickedFriendly.id);
@@ -3057,7 +3234,8 @@ function onCellClick(x, y) {
   if (!selShip) return;
 
   if (localUI.mode === 'move') {
-    if (executeMove(selShip.id, x, y)) {
+    const res = executeMove(selShip.id, x, y);
+    if (res.ok && !res.turnEnded) {
       if (G.phase === 'battle' && G.turnSide === viewer && selShip.alive && canShipAct(selShip)) {
         localUI.mode = viewer === 'bb' ? 'depth' : 'torp';
       } else {
@@ -3067,13 +3245,15 @@ function onCellClick(x, y) {
       bumpAndSync();
     }
   } else if (localUI.mode === 'depth') {
-    if (executeDepthCharge(selShip.id, x, y)) {
+    const res = executeDepthCharge(selShip.id, x, y);
+    if (res.ok && !res.turnEnded) {
       localUI.mode = 'idle';
       localUI.selectedShipId = null;
       bumpAndSync();
     }
   } else if (localUI.mode === 'mine') {
-    if (executeMine(selShip.id, x, y)) {
+    const res = executeMine(selShip.id, x, y);
+    if (res.ok && !res.turnEnded) {
       if (viewer === 'sub') afterSubActionUI(selShip, viewer);
       else { localUI.mode = 'idle'; localUI.selectedShipId = null; }
       bumpAndSync();
@@ -3087,7 +3267,8 @@ function onCellClick(x, y) {
 
     if (dir && getTorpedoLine(selShip, dir).length > 0) {
       if (localUI.torpDir === dir) {
-        if (executeTorpedo(selShip.id, dir)) {
+        const res = executeTorpedo(selShip.id, dir);
+        if (res.ok && !res.turnEnded) {
           afterSubActionUI(selShip, viewer);
           bumpAndSync();
         }
@@ -3101,7 +3282,7 @@ function onCellClick(x, y) {
 }
 
 // ============================================================
-// MODALS (HELP, MENU, PASS SHIELD, GAME OVER)
+// MODALS
 // ============================================================
 function openModal(html) {
   $('modal-content').innerHTML = html;
@@ -3123,9 +3304,9 @@ function showHelpModal() {
       <div class="legend-item"><strong>近（黄丸）</strong>：爆雷の至近弾（周囲8マス）</div>
       <div class="legend-item"><strong>🌊 水柱</strong>：爆雷着弾点（潜から見える）</div>
       <div class="legend-item"><strong>📡 残響</strong>：ソナー発信地点（戦から見える）</div>
-      <div class="legend-item"><strong>HIT（赤丸）</strong>：直撃地点</div>
+      <div class="legend-item"><strong>旧位置</strong>：前回の探知残影（移動済みかも）</div>
       <div class="legend-item"><strong>⛰️ 島 / 浅</strong>：島は遮断・浅瀬は潜不可</div>
-      <div class="legend-item"><strong>🟣 機雷 / 🛢️ 油膜</strong>：罠＆HP1の跡</div>
+      <div class="legend-item"><strong>🟣 機雷 / 🛢️ 油膜</strong>：永続罠＆HP1の跡</div>
     </div>
     <div class="guide-body">${GUIDE_TEXTS.bb}<br>${GUIDE_TEXTS.sub}</div>
     <button class="btn btn-primary" id="m-close">閉じる</button>
@@ -3139,11 +3320,13 @@ function showMenuModal() {
     <h2>☰ メニュー</h2>
     <p>現在の状況は自動で端末に保存されています。ブラウザを閉じてもタイトルから再開できます。</p>
     ${isOnline ? `<button class="btn btn-warn" id="m-reconn">🔄 通信を再接続・同期 (部屋: ${G.roomCode})</button>` : ''}
+    ${G && G.phase === 'gameover' ? `<button class="btn btn-primary" id="m-replay">🎞 動きの軌跡・リプレイを見る</button>` : ''}
     <button class="btn btn-secondary" id="m-title">🏠 タイトルへ戻る（途中保存維持）</button>
     <button class="btn btn-danger" id="m-abort">🗑 この対局を破棄して終了</button>
-    <button class="btn btn-primary" id="m-close">対局に戻る</button>
+    <button class="btn btn-secondary" id="m-close">閉じる</button>
   `);
   $('m-close').onclick = closeModal;
+  if ($('m-replay')) $('m-replay').onclick = () => enterReplayMode(true);
   $('m-title').onclick = () => {
     saveGameLocal();
     closeNet();
@@ -3188,11 +3371,11 @@ function showGameOverModal() {
     : (isWin ? '🏆 勝利！海戦を制した！' : '💀 敗北... 海底へ沈んだ');
   openModal(`
     <h2>${title}</h2>
-    <p>${G.winReason}<br>決着ターン：${G.turnNum}ターン（計${G.ply}手）<br>盤面にはすべての敵艦の位置が開示されています。</p>
-    <button class="btn btn-secondary" id="m-view-board">🗺 盤面を確認する</button>
-    <button class="btn btn-primary" id="m-back-title">🏠 タイトルへ戻る</button>
+    <p>${G.winReason}<br>決着ターン：${G.turnNum}ターン（計${G.ply}手）<br>リプレイ画面で、両軍の隠密航跡とすれ違いをすべて振り返れます！</p>
+    <button class="btn btn-primary" id="m-open-replay">🎞 動きの軌跡・リプレイを見る</button>
+    <button class="btn btn-secondary" id="m-back-title">🏠 タイトルへ戻る</button>
   `);
-  $('m-view-board').onclick = closeModal;
+  $('m-open-replay').onclick = () => enterReplayMode(true);
   $('m-back-title').onclick = () => {
     clearGameLocal();
     closeNet();
@@ -3203,9 +3386,9 @@ function showGameOverModal() {
 }
 
 // ============================================================
-// TITLE UI BINDINGS
+// TITLE & REPLAY UI BINDINGS
 // ============================================================
-function initTitleBindings() {
+function initBindings() {
   const renderGuide = key => {
     $('title-guide-body').innerHTML = GUIDE_TEXTS[key];
     document.querySelectorAll('#title-guide-tabs .guide-tab').forEach(t => {
@@ -3243,9 +3426,7 @@ function initTitleBindings() {
     $('input-room').value = code;
     uiSetup.roomCode = code;
   };
-  $('input-room').oninput = e => {
-    uiSetup.roomCode = e.target.value.trim();
-  };
+  $('input-room').oninput = e => { uiSetup.roomCode = e.target.value.trim(); };
 
   const refreshTitleVisibility = () => {
     const pm = uiSetup.playMode;
@@ -3262,6 +3443,9 @@ function initTitleBindings() {
   $('btn-start').onclick = () => {
     $('title-error').textContent = '';
     uiSetup.roomCode = $('input-room').value.trim() || '0825';
+    stopReplayTimer();
+    localUI.replayActive = false;
+    localUI.gameOverShown = false;
 
     if (uiSetup.playMode === 'online' && uiSetup.role === 'guest') {
       G = null;
@@ -3290,18 +3474,18 @@ function initTitleBindings() {
   $('btn-resume-save').onclick = () => {
     const saved = loadGameLocal();
     if (!saved) return;
+    stopReplayTimer();
     G = saved;
+    localUI.replayActive = false;
+    localUI.gameOverShown = false;
     localUI.selectedShipId = null;
     localUI.deploySelectedId = getAliveShips(getViewerSide())[0]?.id || null;
     localUI.mode = 'idle';
     localUI.passLocked = false;
     showScreen('game');
     renderAll();
-    if (G.playMode === 'online') {
-      connectOnline(G.role, G.roomCode, null);
-    } else {
-      maybeTriggerCPU();
-    }
+    if (G.playMode === 'online') connectOnline(G.role, G.roomCode, null);
+    else maybeTriggerCPU();
   };
 
   $('btn-clear-save').onclick = () => {
@@ -3309,6 +3493,9 @@ function initTitleBindings() {
     renderResumeBanner();
   };
 
+  $('conn-badge').onclick = () => {
+    if (G && G.playMode === 'online') connectOnline(G.role, G.roomCode, null);
+  };
   $('btn-sound').onclick = () => {
     soundEnabled = !soundEnabled;
     $('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
@@ -3318,8 +3505,7 @@ function initTitleBindings() {
 
   $('btn-shuffle-deploy').onclick = () => {
     if (!G || G.phase !== 'deploy') return;
-    const viewer = getViewerSide();
-    autoDeploySide(G, viewer);
+    autoDeploySide(G, getViewerSide());
     playTone('click');
     saveGameLocal();
     renderAll();
@@ -3346,14 +3532,13 @@ function initTitleBindings() {
       if (G.ready.bb && G.ready.sub) {
         G.phase = 'battle';
         G.turnSide = 'bb';
+        ensureInitialHistory();
         addLog('⚓ 両軍配置完了！海戦開始！', 'log-sonar');
         bumpAndSync();
       } else {
         G.rev = (G.rev || 0) + 1;
         saveGameLocal();
-        if (net.conn && net.connected) {
-          sendNet({ type: 'DEPLOY_READY', side: viewer, positions });
-        }
+        if (net.conn && net.connected) sendNet({ type: 'DEPLOY_READY', side: viewer, positions });
         renderAll();
       }
       return;
@@ -3362,6 +3547,7 @@ function initTitleBindings() {
     if (G.ready.bb && G.ready.sub) {
       G.phase = 'battle';
       G.turnSide = 'bb';
+      ensureInitialHistory();
       addLog('⚓ 両軍配置完了！海戦開始！', 'log-sonar');
       if (G.playMode === 'pass') {
         localUI.passLocked = true;
@@ -3375,7 +3561,8 @@ function initTitleBindings() {
     if (!localUI.selectedShipId || !localUI.torpDir) return;
     const ship = getShip(localUI.selectedShipId);
     const viewer = getViewerSide();
-    if (executeTorpedo(localUI.selectedShipId, localUI.torpDir)) {
+    const res = executeTorpedo(localUI.selectedShipId, localUI.torpDir);
+    if (res.ok && !res.turnEnded) {
       afterSubActionUI(ship, viewer);
       bumpAndSync();
     }
@@ -3392,15 +3579,68 @@ function initTitleBindings() {
   };
 
   $('btn-reconnect').onclick = () => {
-    if (G && G.playMode === 'online') {
-      connectOnline(G.role, G.roomCode, null);
+    if (G && G.playMode === 'online') connectOnline(G.role, G.roomCode, null);
+  };
+
+  // Replay Controls
+  $('replay-slider').oninput = e => {
+    stopReplayTimer();
+    localUI.replayIdx = parseInt(e.target.value, 10) || 0;
+    renderAll();
+  };
+  $('btn-rep-first').onclick = () => { stopReplayTimer(); localUI.replayIdx = 0; renderAll(); };
+  $('btn-rep-prev').onclick = () => { stopReplayTimer(); localUI.replayIdx = Math.max(0, localUI.replayIdx - 1); renderAll(); };
+  $('btn-rep-next').onclick = () => {
+    stopReplayTimer();
+    const maxIdx = (G?.history?.length || 1) - 1;
+    localUI.replayIdx = Math.min(maxIdx, localUI.replayIdx + 1);
+    renderAll();
+  };
+  $('btn-rep-last').onclick = () => {
+    stopReplayTimer();
+    localUI.replayIdx = (G?.history?.length || 1) - 1;
+    renderAll();
+  };
+  $('btn-rep-play').onclick = () => {
+    if (!G || !G.history || G.history.length <= 1) return;
+    if (localUI.replayTimer) {
+      stopReplayTimer();
+      return;
     }
+    const maxIdx = G.history.length - 1;
+    if (localUI.replayIdx >= maxIdx) localUI.replayIdx = 0;
+    $('btn-rep-play').textContent = '⏸ 停止';
+    renderAll();
+    localUI.replayTimer = setInterval(() => {
+      if (!G || !localUI.replayActive) { stopReplayTimer(); return; }
+      if (localUI.replayIdx >= maxIdx) {
+        stopReplayTimer();
+        return;
+      }
+      localUI.replayIdx++;
+      playTone('click');
+      renderAll();
+    }, 900);
+  };
+  document.querySelectorAll('#replay-filters .filter-pill').forEach(btn => {
+    btn.onclick = () => {
+      localUI.replayFilter = btn.dataset.filter;
+      document.querySelectorAll('#replay-filters .filter-pill').forEach(p => p.classList.toggle('active', p === btn));
+      renderAll();
+    };
+  });
+  $('btn-rep-title').onclick = () => {
+    stopReplayTimer();
+    clearGameLocal();
+    closeNet();
+    G = null;
+    showScreen('title');
   };
 
   renderResumeBanner();
 }
 
-initTitleBindings();
+initBindings();
 })();
 </script>
 </body>
