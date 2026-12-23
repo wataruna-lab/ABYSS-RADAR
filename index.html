@@ -659,7 +659,7 @@ button, input, select {
   <!-- ================= TITLE SCREEN ================= -->
   <div id="screen-title">
     <div class="hero">
-      <div class="hero-badge">NAVAL STEALTH TACTICS v4</div>
+      <div class="hero-badge">NAVAL STEALTH TACTICS v5</div>
       <h1>ABYSS-RADAR</h1>
       <p>見えない敵を索敵し、裏をかく。<br>戦艦と潜水艦の非対称ターン制・心理海戦ゲーム</p>
     </div>
@@ -877,8 +877,8 @@ button, input, select {
 // ============================================================
 // CONSTANTS & MODE DEFINITIONS
 // ============================================================
-const SAVE_KEY = 'abyss_radar_v4_save';
-const ROOM_PREFIX = 'abyss-radar-v4-room-';
+const SAVE_KEY = 'abyss_radar_v5_save';
+const ROOM_PREFIX = 'abyss-radar-v5-room-';
 const COL_LABELS = 'ABCDEFGHIJ';
 const SUB_MAX_BATTERY = 3;
 
@@ -1077,7 +1077,12 @@ let net = {
   role: null,
   roomCode: null,
   retryTimer: null,
-  retryCount: 0
+  retryCount: 0,
+  hbTimer: null,
+  ackTimer: null,
+  pendingAckRev: 0,
+  ackRetryCount: 0,
+  lastHeardAt: 0
 };
 
 // ============================================================
@@ -1145,7 +1150,6 @@ function snapshotShips() {
     id: s.id,
     side: s.side,
     short: s.short,
-    name: s.name,
     x: s.x,
     y: s.y,
     hp: s.hp,
@@ -1257,7 +1261,7 @@ function createNewGame(cfg) {
   });
 
   const state = {
-    version: 4,
+    version: 5,
     rev: 1,
     playMode: cfg.playMode,
     difficulty: cfg.difficulty,
@@ -2267,11 +2271,14 @@ function runCPUTurn(cpuSide) {
       }
     }
   }
+  if (G.phase === 'battle' && G.turnSide === cpuSide) {
+    finishTurn();
+  }
   if (G.phase === 'gameover') saveGameLocal();
 }
 
 // ============================================================
-// PERSISTENCE & PEERJS ONLINE SYNC (WITH AUTO-RECONNECT)
+// PERSISTENCE & PEERJS ONLINE SYNC (v5: HEARTBEAT + ACK + AUTO-HEAL)
 // ============================================================
 function saveGameLocal() {
   if (!G) return;
@@ -2289,15 +2296,114 @@ function clearGameLocal() {
   try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
 }
 
+function isConnAlive() {
+  return !!(net.conn && net.conn.open && net.connected);
+}
+
 function bumpAndSync() {
   if (!G) return;
   G.rev = (G.rev || 0) + 1;
   saveGameLocal();
-  if (G.playMode === 'online' && net.conn && net.connected) {
-    sendNet({ type: 'SYNC', state: sanitizeStateForPeer(G) });
+  if (G.playMode === 'online') {
+    pushSyncWithAck();
   }
   renderAll();
   maybeTriggerCPU();
+}
+
+function pushSyncWithAck() {
+  if (!G || G.playMode !== 'online') return;
+  clearAckTimer();
+  const payload = {
+    type: 'SYNC',
+    rev: G.rev || 0,
+    state: sanitizeStateForPeer(G),
+    hostSide: net.role === 'host' ? G.mySide : oppSide(G.mySide)
+  };
+  if (net.conn && net.conn.open) {
+    net.pendingAckRev = G.rev || 0;
+    net.ackRetryCount = 0;
+    sendNet(payload);
+    scheduleAckRetry();
+  } else {
+    // Channel not open right now — reconnect so HELLO will sync automatically
+    if (G.role === 'guest') scheduleGuestRetry();
+  }
+}
+
+function scheduleAckRetry() {
+  clearAckTimer();
+  const targetRev = net.pendingAckRev;
+  if (!targetRev || !G || G.playMode !== 'online') return;
+  net.ackTimer = setTimeout(() => {
+    if (!G || net.pendingAckRev !== targetRev) return;
+    if (net.conn && net.conn.open && net.ackRetryCount < 3) {
+      net.ackRetryCount++;
+      sendNet({
+        type: 'SYNC',
+        rev: G.rev || 0,
+        state: sanitizeStateForPeer(G),
+        hostSide: net.role === 'host' ? G.mySide : oppSide(G.mySide)
+      });
+      scheduleAckRetry();
+    } else if (net.pendingAckRev === targetRev) {
+      // No ACK after retries -> channel is silently dead!
+      markConnDead();
+    }
+  }, 2500);
+}
+
+function clearAckTimer() {
+  if (net.ackTimer) {
+    clearTimeout(net.ackTimer);
+    net.ackTimer = null;
+  }
+}
+
+function stopHeartbeat() {
+  if (net.hbTimer) {
+    clearInterval(net.hbTimer);
+    net.hbTimer = null;
+  }
+}
+
+function startHeartbeat() {
+  stopHeartbeat();
+  net.lastHeardAt = Date.now();
+  net.hbTimer = setInterval(() => {
+    if (!G || G.playMode !== 'online') { stopHeartbeat(); return; }
+    if (!net.conn || !net.conn.open) {
+      markConnDead();
+      return;
+    }
+    // If silent for > 12s, declare half-open channel dead & recover
+    if (Date.now() - net.lastHeardAt > 12000) {
+      markConnDead();
+      return;
+    }
+    // Lightweight heartbeat carrying our rev & phase -> auto-heals any missed turn!
+    sendNet({
+      type: 'PING',
+      rev: G.rev || 0,
+      phase: G.phase,
+      ready: G.ready
+    });
+  }, 4000);
+}
+
+function markConnDead() {
+  clearAckTimer();
+  stopHeartbeat();
+  net.connected = false;
+  updateConnBadge('切断（自動復帰中）', true);
+  renderAll();
+  if (G && G.playMode === 'online') {
+    if (G.role === 'guest') {
+      scheduleGuestRetry(1500);
+    } else if (net.peer && net.peer.disconnected && !net.peer.destroyed) {
+      try { net.peer.reconnect(); } catch (e) {}
+    }
+  }
 }
 
 function sanitizeStateForPeer(state) {
@@ -2309,8 +2415,14 @@ function sanitizeStateForPeer(state) {
 
 function sendNet(payload) {
   try {
-    if (net.conn && net.conn.open) net.conn.send(payload);
-  } catch (e) {}
+    if (net.conn && net.conn.open) {
+      net.conn.send(payload);
+      return true;
+    }
+  } catch (e) {
+    console.warn('sendNet error:', e);
+  }
+  return false;
 }
 
 function clearRetryTimer() {
@@ -2320,25 +2432,31 @@ function clearRetryTimer() {
   }
 }
 
-function scheduleGuestRetry() {
+function scheduleGuestRetry(delayMs = 4000) {
   clearRetryTimer();
-  if (!G || G.playMode !== 'online' || G.role !== 'guest' || net.connected) return;
-  if (net.retryCount >= 12) return;
+  if (!G || G.playMode !== 'online' || G.role !== 'guest' || isConnAlive()) return;
+  if (net.retryCount >= 20) return;
   net.retryTimer = setTimeout(() => {
-    if (G && G.playMode === 'online' && G.role === 'guest' && !net.connected) {
+    if (G && G.playMode === 'online' && G.role === 'guest' && !isConnAlive()) {
       net.retryCount++;
       connectOnline('guest', G.roomCode, null, true);
     }
-  }, 5000);
+  }, delayMs);
 }
 
 function closeNet() {
   clearRetryTimer();
-  try { if (net.conn) net.conn.close(); } catch (e) {}
-  try { if (net.peer) net.peer.destroy(); } catch (e) {}
-  net.peer = null;
+  clearAckTimer();
+  stopHeartbeat();
+  const oldConn = net.conn;
+  const oldPeer = net.peer;
+  // Clear refs FIRST so async 'close' events from old objects are ignored!
   net.conn = null;
+  net.peer = null;
   net.connected = false;
+  net.pendingAckRev = 0;
+  try { if (oldConn) oldConn.close(); } catch (e) {}
+  try { if (oldPeer) oldPeer.destroy(); } catch (e) {}
 }
 
 function connectOnline(role, roomCode, onReadyCb, isRetry = false) {
@@ -2360,6 +2478,7 @@ function connectOnline(role, roomCode, onReadyCb, isRetry = false) {
   net.peer = peer;
 
   peer.on('open', () => {
+    if (net.peer !== peer) return;
     if (role === 'host') {
       updateConnBadge(`待機中(${roomCode})`, false);
       if (onReadyCb) onReadyCb();
@@ -2371,40 +2490,56 @@ function connectOnline(role, roomCode, onReadyCb, isRetry = false) {
   });
 
   peer.on('connection', conn => {
-    if (net.conn && net.conn.open) {
-      try { net.conn.close(); } catch (e) {}
-    }
+    if (net.peer !== peer) return;
+    const prev = net.conn;
+    // Assign new conn BEFORE closing old one so prev's close handler is safely ignored!
     setupConnHandlers(conn, null);
+    if (prev && prev !== conn) {
+      try { prev.close(); } catch (e) {}
+    }
   });
 
   peer.on('error', err => {
+    if (net.peer !== peer) return;
     console.warn('Peer error:', err);
-    updateConnBadge('切断・再接続タップ', true);
+    // Do NOT kill an already-open WebRTC data channel on transient signaling errors!
+    if (!isConnAlive()) {
+      updateConnBadge('切断・タップ再接続', true);
+    }
     if (err.type === 'unavailable-id') {
       $('title-error').textContent = `部屋番号「${roomCode}」は直前の接続が残っている可能性があります。数秒待つか別の番号をお試しください。`;
     } else if (err.type === 'peer-unavailable') {
       $('title-error').textContent = `部屋番号「${roomCode}」が見つかりません。親（ホスト）が部屋を開いているか確認してください。`;
-      if (G && role === 'guest') scheduleGuestRetry();
+      if (G && role === 'guest') scheduleGuestRetry(4000);
     }
     renderAll();
   });
 
   peer.on('disconnected', () => {
-    net.connected = false;
-    updateConnBadge('切断（タップ復帰）', true);
-    if (G && role === 'guest') scheduleGuestRetry();
-    renderAll();
+    if (net.peer !== peer) return;
+    // CRITICAL v5 FIX: PeerJS signaling WebSocket often idles out while P2P DataChannel stays ALIVE!
+    // Silently reconnect signaling WITHOUT killing net.connected!
+    if (!peer.destroyed) {
+      setTimeout(() => {
+        if (net.peer === peer && peer.disconnected && !peer.destroyed) {
+          try { peer.reconnect(); } catch (e) {}
+        }
+      }, 1500);
+    }
   });
 }
 
 function setupConnHandlers(conn, onReadyCb) {
   net.conn = conn;
   conn.on('open', () => {
+    if (net.conn !== conn) return;
     net.connected = true;
     net.retryCount = 0;
+    net.lastHeardAt = Date.now();
     clearRetryTimer();
     $('title-error').textContent = '';
     updateConnBadge(`接続OK(${net.roomCode})`, false);
+    startHeartbeat();
 
     sendNet({
       type: 'HELLO',
@@ -2419,7 +2554,66 @@ function setupConnHandlers(conn, onReadyCb) {
   });
 
   conn.on('data', msg => {
+    if (net.conn !== conn) return;
     if (!msg || typeof msg !== 'object') return;
+    net.lastHeardAt = Date.now();
+    if (!net.connected) {
+      net.connected = true;
+      updateConnBadge(`接続OK(${net.roomCode})`, false);
+    }
+
+    if (msg.type === 'PING') {
+      const localRev = G ? (G.rev || 0) : 0;
+      sendNet({ type: 'PONG', rev: localRev });
+      // Auto-heal any missed turn / deploy sync immediately!
+      if (G && localRev > (msg.rev || 0)) {
+        sendNet({
+          type: 'SYNC',
+          rev: localRev,
+          state: sanitizeStateForPeer(G),
+          hostSide: net.role === 'host' ? G.mySide : oppSide(G.mySide)
+        });
+      } else if (G && (msg.rev || 0) > localRev) {
+        sendNet({ type: 'REQ_SYNC', rev: localRev });
+      }
+      return;
+    }
+
+    if (msg.type === 'PONG') {
+      const localRev = G ? (G.rev || 0) : 0;
+      if (G && (msg.rev || 0) > localRev) {
+        sendNet({ type: 'REQ_SYNC', rev: localRev });
+      } else if (G && localRev > (msg.rev || 0)) {
+        sendNet({
+          type: 'SYNC',
+          rev: localRev,
+          state: sanitizeStateForPeer(G),
+          hostSide: net.role === 'host' ? G.mySide : oppSide(G.mySide)
+        });
+      }
+      return;
+    }
+
+    if (msg.type === 'ACK') {
+      if (msg.rev >= net.pendingAckRev) {
+        net.pendingAckRev = 0;
+        clearAckTimer();
+      }
+      return;
+    }
+
+    if (msg.type === 'REQ_SYNC') {
+      if (G) {
+        sendNet({
+          type: 'SYNC',
+          rev: G.rev || 0,
+          state: sanitizeStateForPeer(G),
+          hostSide: net.role === 'host' ? G.mySide : oppSide(G.mySide)
+        });
+      }
+      return;
+    }
+
     if (msg.type === 'HELLO') {
       const localRev = G ? (G.rev || 0) : 0;
       if (msg.hasState && msg.state && (!G || msg.rev > localRev)) {
@@ -2428,9 +2622,31 @@ function setupConnHandlers(conn, onReadyCb) {
         saveGameLocal();
         showScreen('game');
         renderAll();
+        sendNet({ type: 'ACK', rev: G.rev || 0 });
       } else if (G && localRev >= (msg.rev || 0)) {
+        // Also merge deploy ready if both are in deploy phase with same rev
+        if (G.phase === 'deploy' && msg.state && msg.state.phase === 'deploy') {
+          const opp = oppSide(G.mySide);
+          if (msg.state.ready && msg.state.ready[opp] && !G.ready[opp]) {
+            (msg.state.ships || []).filter(s => s.side === opp).forEach(rs => {
+              const ls = G.ships.find(x => x.id === rs.id);
+              if (ls) { ls.x = rs.x; ls.y = rs.y; }
+            });
+            G.ready[opp] = true;
+            if (G.ready.bb && G.ready.sub) {
+              G.phase = 'battle';
+              G.turnSide = 'bb';
+              ensureInitialHistory();
+              addLog('⚓ 両軍配置完了！海戦開始！', 'log-sonar');
+            }
+            G.rev = Math.max(localRev, msg.rev || 0) + 1;
+            saveGameLocal();
+            renderAll();
+          }
+        }
         sendNet({
           type: 'SYNC',
+          rev: G.rev || 0,
           state: sanitizeStateForPeer(G),
           hostSide: net.role === 'host' ? G.mySide : oppSide(G.mySide)
         });
@@ -2441,31 +2657,44 @@ function setupConnHandlers(conn, onReadyCb) {
         if (s) { s.x = p.x; s.y = p.y; }
       });
       G.ready[msg.side] = true;
+      G.rev = (G.rev || 0) + 1;
       if (G.ready.bb && G.ready.sub) {
         G.phase = 'battle';
         G.turnSide = 'bb';
         ensureInitialHistory();
         addLog('⚓ 両軍配置完了！海戦開始！', 'log-sonar');
-        if (G.role === 'host') {
-          G.rev = (G.rev || 0) + 1;
-          sendNet({ type: 'SYNC', state: sanitizeStateForPeer(G), hostSide: G.mySide });
-        }
       }
       saveGameLocal();
+      sendNet({
+        type: 'SYNC',
+        rev: G.rev,
+        state: sanitizeStateForPeer(G),
+        hostSide: net.role === 'host' ? G.mySide : oppSide(G.mySide)
+      });
       renderAll();
     } else if (msg.type === 'SYNC' && msg.state) {
-      applyRemoteState(msg.state, msg.hostSide);
-      saveGameLocal();
-      showScreen('game');
-      renderAll();
+      const localRev = G ? (G.rev || 0) : -1;
+      const remoteRev = msg.state.rev || msg.rev || 0;
+      sendNet({ type: 'ACK', rev: remoteRev });
+      // Ignore stale duplicate packets (never roll back!)
+      if (!G || remoteRev > localRev || (remoteRev === localRev && msg.state.phase !== G.phase)) {
+        applyRemoteState(msg.state, msg.hostSide);
+        saveGameLocal();
+        showScreen('game');
+        renderAll();
+      }
     }
   });
 
+  conn.on('error', err => {
+    if (net.conn !== conn) return;
+    console.warn('Conn error:', err);
+    markConnDead();
+  });
+
   conn.on('close', () => {
-    net.connected = false;
-    updateConnBadge('切断（タップ復帰）', true);
-    if (G && G.role === 'guest') scheduleGuestRetry();
-    renderAll();
+    if (net.conn !== conn) return;
+    markConnDead();
   });
 }
 
@@ -2492,6 +2721,27 @@ function applyRemoteState(remote, hostSide) {
   localUI.torpDir = null;
 }
 
+function forceSyncOrReconnect() {
+  if (!G || G.playMode !== 'online') return;
+  if (net.conn && net.conn.open && net.connected) {
+    // Send immediate PING + REQ_SYNC + our state if newer, and fallback to full reconnect if no PONG in 2.5s
+    const beforeHeard = net.lastHeardAt;
+    sendNet({ type: 'PING', rev: G.rev || 0, phase: G.phase, ready: G.ready });
+    sendNet({ type: 'REQ_SYNC', rev: G.rev || 0 });
+    updateConnBadge('同期確認中...', false);
+    setTimeout(() => {
+      if (!G || G.playMode !== 'online') return;
+      if (net.lastHeardAt <= beforeHeard) {
+        connectOnline(G.role, G.roomCode, null, false);
+      } else {
+        updateConnBadge(`接続OK(${G.roomCode})`, false);
+      }
+    }, 2500);
+  } else {
+    connectOnline(G.role, G.roomCode, null, false);
+  }
+}
+
 function updateConnBadge(text, isOffline) {
   const el = $('conn-badge');
   if (!G || G.playMode !== 'online') {
@@ -2503,14 +2753,12 @@ function updateConnBadge(text, isOffline) {
   el.classList.toggle('offline', !!isOffline);
 }
 
-// Auto-reconnect when returning from sleep / another app (LINE etc.)
+// Auto-verify / auto-reconnect when returning from sleep or another app
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && G && G.playMode === 'online' && G.phase !== 'gameover' && !net.connected) {
+  if (document.visibilityState === 'visible' && G && G.playMode === 'online' && G.phase !== 'gameover') {
     setTimeout(() => {
-      if (G && G.playMode === 'online' && !net.connected) {
-        connectOnline(G.role, G.roomCode, null, false);
-      }
-    }, 500);
+      if (G && G.playMode === 'online') forceSyncOrReconnect();
+    }, 400);
   }
 });
 
@@ -3049,7 +3297,8 @@ function renderControls(viewer) {
     if (G.ready[viewer]) {
       cWait.classList.remove('hidden');
       $('wait-msg').textContent = '配置完了！相手の準備を待っています...';
-      $('btn-reconnect').classList.toggle('hidden', G.playMode !== 'online' || net.connected);
+      $('btn-reconnect').classList.toggle('hidden', G.playMode !== 'online');
+      $('btn-reconnect').textContent = isConnAlive() ? '🔄 盤面を再同期する' : '🔄 通信を再接続・同期する';
     } else {
       cDeploy.classList.remove('hidden');
     }
@@ -3061,7 +3310,8 @@ function renderControls(viewer) {
     $('wait-msg').textContent = G.playMode === 'cpu'
       ? '🤖 CPUが行動しています...'
       : `相手（${sideLabel(G.turnSide)}）のターンです...`;
-    $('btn-reconnect').classList.toggle('hidden', G.playMode !== 'online' || net.connected);
+    $('btn-reconnect').classList.toggle('hidden', G.playMode !== 'online');
+    $('btn-reconnect').textContent = isConnAlive() ? '🔄 盤面を再同期する' : '🔄 通信を再接続・同期する';
     return;
   }
 
@@ -3494,7 +3744,7 @@ function initBindings() {
   };
 
   $('conn-badge').onclick = () => {
-    if (G && G.playMode === 'online') connectOnline(G.role, G.roomCode, null);
+    if (G && G.playMode === 'online') forceSyncOrReconnect();
   };
   $('btn-sound').onclick = () => {
     soundEnabled = !soundEnabled;
@@ -3538,7 +3788,7 @@ function initBindings() {
       } else {
         G.rev = (G.rev || 0) + 1;
         saveGameLocal();
-        if (net.conn && net.connected) sendNet({ type: 'DEPLOY_READY', side: viewer, positions });
+        if (net.conn && net.conn.open) sendNet({ type: 'DEPLOY_READY', side: viewer, positions });
         renderAll();
       }
       return;
@@ -3579,7 +3829,7 @@ function initBindings() {
   };
 
   $('btn-reconnect').onclick = () => {
-    if (G && G.playMode === 'online') connectOnline(G.role, G.roomCode, null);
+    if (G && G.playMode === 'online') forceSyncOrReconnect();
   };
 
   // Replay Controls
