@@ -487,7 +487,46 @@ button, input, select {
   font-size: 12px;
 }
 .marker-oil { position: absolute; bottom: 2px; right: 2px; font-size: 10px; z-index: 2; pointer-events: none; }
-.marker-mine { position: absolute; top: 2px; right: 2px; font-size: 10px; z-index: 2; pointer-events: none; }
+.marker-mine-cell {
+  width: 78%; height: 78%;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  line-height: 1;
+}
+.mine-enemy {
+  border: 2px solid #f43f5e;
+  background: repeating-linear-gradient(45deg, rgba(244,63,94,0.22), rgba(244,63,94,0.22) 4px, rgba(192,132,252,0.16) 4px, rgba(192,132,252,0.16) 8px);
+  color: #fda4af;
+  font-size: 15px;
+}
+.mine-enemy small { font-size: 7.5px; color: #fecdd3; margin-top: 1px; }
+.mine-own {
+  border: 1.5px dashed #c084fc;
+  background: rgba(192,132,252,0.14);
+  color: #d8b4fe;
+  font-size: 13px;
+}
+.mine-own small { font-size: 7.5px; color: #e9d5ff; margin-top: 1px; }
+.mine-corner {
+  position: absolute;
+  bottom: 1px; left: 2px;
+  font-size: 9px;
+  font-weight: 900;
+  color: #e9d5ff;
+  background: rgba(88,28,135,0.85);
+  border-radius: 3px;
+  padding: 0 2px;
+  z-index: 4;
+  pointer-events: none;
+}
+.mine-corner.enemy {
+  color: #fecdd3;
+  background: rgba(159,18,57,0.9);
+}
 .overlap-enemy {
   position: absolute;
   top: 1px; right: 1px;
@@ -659,7 +698,7 @@ button, input, select {
   <!-- ================= TITLE SCREEN ================= -->
   <div id="screen-title">
     <div class="hero">
-      <div class="hero-badge">NAVAL STEALTH TACTICS v5</div>
+      <div class="hero-badge">NAVAL STEALTH TACTICS v6</div>
       <h1>ABYSS-RADAR</h1>
       <p>見えない敵を索敵し、裏をかく。<br>戦艦と潜水艦の非対称ターン制・心理海戦ゲーム</p>
     </div>
@@ -833,8 +872,8 @@ button, input, select {
 
       <!-- Waiting Controls -->
       <div id="ctrl-wait" class="hidden" style="display:flex;flex-direction:column;gap:8px;text-align:center;">
-        <div id="wait-msg" style="font-size:13px;color:var(--muted);padding:4px;">相手の行動を待っています...</div>
         <button class="btn btn-warn btn-sm hidden" id="btn-reconnect">🔄 通信を再接続・同期する</button>
+        <div id="wait-msg" style="font-size:13px;color:var(--muted);padding:4px;">相手の行動を待っています...</div>
       </div>
 
       <!-- Result Trajectory / Replay Controls -->
@@ -877,8 +916,8 @@ button, input, select {
 // ============================================================
 // CONSTANTS & MODE DEFINITIONS
 // ============================================================
-const SAVE_KEY = 'abyss_radar_v5_save';
-const ROOM_PREFIX = 'abyss-radar-v5-room-';
+const SAVE_KEY = 'abyss_radar_v6_save';
+const ROOM_PREFIX = 'abyss-radar-v6-room-';
 const COL_LABELS = 'ABCDEFGHIJ';
 const SUB_MAX_BATTERY = 3;
 
@@ -947,7 +986,7 @@ const GUIDE_TEXTS = {
       <li><strong>高機動（移動1〜2マス → 攻撃）：</strong>縦横に最大2マス移動して魚雷の射線をかわし、包囲網を敷きます。</li>
       <li><strong>爆雷（自分の真下＋周囲8マス）：</strong>直撃で<strong>1ダメ</strong>。外れても着弾点の周囲8マスに敵がいれば<strong>「至近弾（近）」</strong>の反応あり（水柱🌊は潜水艦側にも2ターン見えます）。</li>
       <li><strong>浮上艦への衝角突撃（ラム）：</strong>3回移動して<strong>強制浮上</strong>した潜水艦に突っ込むと体当たり1ダメ（戦艦は無傷）＋そのまま追撃爆雷まで叩き込めます！</li>
-      <li><strong>機雷（艦隊戦〜）：</strong>敵が踏むまで消えない永続の罠（設置時の即起爆なし）。</li>
+      <li><strong>機雷（艦隊戦〜）：</strong>置くと<strong>敵・味方ともに盤面に「✕」で表示</strong>され、敵が踏んで起爆するまで残る進路封鎖トラップです（味方は素通りOK）。</li>
       <li><strong>補給港（総力戦）：</strong>港に停泊して修理するとHP+1回復＆機雷補充（停泊中は位置露出）。</li>
     </ul>`,
   sub: `
@@ -956,14 +995,14 @@ const GUIDE_TEXTS = {
       <li><strong>一撃離脱（行動順フリー！）：</strong>潜水艦は<strong>「攻撃→移動」</strong>が可能！魚雷やソナーを撃った直後に1マス逃げて反撃をかわせます。</li>
       <li><strong>バッテリー制（移動3回で強制浮上）：</strong>1マス動くたびに🔋が1減少。0になると充電のため<strong>強制浮上</strong>し、次の戦艦ターンに位置が丸見えになります（戦艦の真下で浮上すると船底に激突し1ダメ！）。動かずに潜伏すれば🔋温存！</li>
       <li><strong>魚雷＆ソナー：</strong>魚雷は直線4〜5マス（発射ラインが露出）。ソナーは発信時点の全戦艦位置を探知し、敵には<strong>発信地点の残響（📡）</strong>だけが残ります。</li>
-      <li><strong>機雷（艦隊戦〜）：</strong>敵が移動して踏むまで残り続ける純粋な罠。海峡や補給港の周囲を封鎖できます。</li>
+      <li><strong>機雷（艦隊戦〜）：</strong>置くと<strong>敵・味方ともに「✕」で見える</strong>永続の封鎖トラップ。海峡や補給港の周囲を塞いで戦艦のルートを縛れます（味方は素通りOK）。</li>
       <li><strong>爆雷の水柱（🌊）：</strong>戦艦が爆雷を落としたマスが2ターン残るため、「水柱のすぐ隣に戦艦がいる」と逆算できます！</li>
     </ul>`,
   modes: `
     <span class="tag-sonar">⚓ 3つの戦闘規模</span>
     <ul>
       <li><strong>標準戦（6×6 / 10〜20分）：</strong>2隻vs2隻・HP2。1ターン1隻行動。純粋な心理戦を楽しめる基本モード。</li>
-      <li><strong>艦隊戦（8×8 / 30〜60分）：</strong>3隻vs3隻・1ターン2隻行動。<strong>島</strong>で射線を遮り、<strong>機雷（永続トラップ）</strong>と<strong>油膜（HP1艦の移動跡）</strong>で追い詰めます。</li>
+      <li><strong>艦隊戦（8×8 / 30〜60分）：</strong>3隻vs3隻・1ターン2隻行動。<strong>島</strong>で射線を遮り、<strong>公開機雷（✕で進路封鎖）</strong>と<strong>油膜（HP1艦の移動跡）</strong>で追い詰めます。</li>
       <li><strong>総力戦（10×10 / 60〜120分）：</strong>5隻vs5隻・<strong>AP3ポイント制</strong>。島・浅瀬・<strong>補給港（HP4・修理＆破壊勝利）</strong>・1回限りの<strong>増援</strong>を駆使する本格戦略戦。</li>
     </ul>`,
   online: `
@@ -1067,7 +1106,8 @@ let localUI = {
   replayIdx: 0,
   replayFilter: 'all', // 'all' | 'bb' | 'sub'
   replayTimer: null,
-  gameOverShown: false
+  gameOverShown: false,
+  turnGuardUntil: 0
 };
 
 let net = {
@@ -1261,7 +1301,8 @@ function createNewGame(cfg) {
   });
 
   const state = {
-    version: 5,
+    version: 6,
+    gameId: Math.random().toString(36).slice(2, 10),
     rev: 1,
     playMode: cfg.playMode,
     difficulty: cfg.difficulty,
@@ -1674,6 +1715,10 @@ function executeDepthCharge(shipId, tx, ty) {
     G.markers.bb.push({ x: tx, y: ty, kind: 'hit', expirePly });
     addLog(`💥 爆雷(${coordStr(tx, ty)}) 直撃！敵潜水艦に1ダメージ！`, 'log-hit');
     damageShip(enemy, 1, '爆雷直撃');
+    if (enemy.alive && enemy.surfaced) {
+      enemy.surfaced = false;
+      addLog(`🌊 損傷した敵潜水艦が緊急潜航して姿を消した！`, 'log-sys');
+    }
   } else {
     const near = getAliveShips('sub').some(e => chebyshev(e.x, e.y, tx, ty) === 1);
     if (near) {
@@ -1791,7 +1836,7 @@ function executeMine(shipId, tx, ty) {
 
   ship.minesLeft -= 1;
   G.mines.push({ id: `m-${G.ply}-${tx}-${ty}`, side: ship.side, x: tx, y: ty });
-  addLog(`🟣 ${sideLabel(ship.side)}が海域に機雷を敷設（残弾${ship.minesLeft}）`, 'log-sys');
+  addLog(`✕ ${sideLabel(ship.side)}が${coordStr(tx, ty)}に機雷を敷設（残弾${ship.minesLeft}）`, 'log-sys');
   playTone('click');
 
   const turnEnded = finalizeAction(ship);
@@ -1861,7 +1906,7 @@ function finishTurn() {
   G.ships.filter(s => s.side === G.turnSide).forEach(s => {
     s.movedThisTurn = false;
     s.actedThisTurn = false;
-    if (s.side === 'sub' && s.alive && s.surfaced) {
+    if (s.side === 'sub' && s.alive && (s.surfaced || s.battery <= 0)) {
       s.surfaced = false;
       s.battery = s.maxBattery;
       doveCount++;
@@ -2125,6 +2170,13 @@ function runCPUTurn(cpuSide) {
             } else {
               const onAlert = G.torpAlerts.bb.some(al => al.cells.some(c => c.x === mv.x && c.y === mv.y));
               if (onAlert && diff !== 'easy') sc -= 35;
+              // Visible enemy mines: avoid stepping through them!
+              if (diff !== 'easy') {
+                for (let st = 1; st <= mv.step; st++) {
+                  const cx = ship.x + mv.dx * st, cy = ship.y + mv.dy * st;
+                  if (G.mines.some(mn => mn.side !== 'bb' && mn.x === cx && mn.y === cy)) sc -= 65;
+                }
+              }
               const dist = chebyshev(mv.x, mv.y, bestTarget.x, bestTarget.y);
               sc -= dist * 8;
               if (dist === 1) sc += 25;
@@ -2214,6 +2266,7 @@ function runCPUTurn(cpuSide) {
               else sc += 22;
               if (mv.x !== bestTarget.x && mv.y !== bestTarget.y) sc += 15;
               if (ship.battery === 1 && belief[mv.y][mv.x] > 45) sc -= 50;
+              if (G.mines.some(mn => mn.side !== 'sub' && mn.x === mv.x && mn.y === mv.y)) sc -= 75;
               if (sc > bestMvScore) { bestMvScore = sc; bestMove = mv; }
             }
             executeMove(ship.id, bestMove.x, bestMove.y);
@@ -2242,6 +2295,7 @@ function runCPUTurn(cpuSide) {
               sc += 34;
             }
             if (chebyshev(mv.x, mv.y, bestTarget.x, bestTarget.y) <= 1 && diff !== 'easy') sc -= 32;
+            if (diff !== 'easy' && G.mines.some(mn => mn.side !== 'sub' && mn.x === mv.x && mn.y === mv.y)) sc -= 75;
             if (sc > bestMvScore) { bestMvScore = sc; bestMove = mv; }
           }
           executeMove(ship.id, bestMove.x, bestMove.y);
@@ -2298,6 +2352,23 @@ function clearGameLocal() {
 
 function isConnAlive() {
   return !!(net.conn && net.conn.open && net.connected);
+}
+
+function isRemoteNewer(remoteState, remoteRev) {
+  if (!G) return true;
+  if (!remoteState) return false;
+  // Never overwrite a newer/different match unless Guest has no game yet
+  if (G.gameId && remoteState.gameId && G.gameId !== remoteState.gameId) {
+    // Allow guest to adopt host's new game ONLY if guest is still on initial deploy or gameover
+    return G.role === 'guest' && (G.phase === 'gameover' || (G.phase === 'deploy' && (G.rev || 0) <= 1));
+  }
+  const lPly = G.ply || 0;
+  const rPly = remoteState.ply || 0;
+  const lRev = G.rev || 0;
+  const rRev = remoteState.rev || remoteRev || 0;
+  if (rPly !== lPly) return rPly > lPly;
+  if (rRev !== lRev) return rRev > lRev;
+  return remoteState.phase !== G.phase && remoteState.phase === 'battle';
 }
 
 function bumpAndSync() {
@@ -2616,7 +2687,7 @@ function setupConnHandlers(conn, onReadyCb) {
 
     if (msg.type === 'HELLO') {
       const localRev = G ? (G.rev || 0) : 0;
-      if (msg.hasState && msg.state && (!G || msg.rev > localRev)) {
+      if (msg.hasState && msg.state && isRemoteNewer(msg.state, msg.rev)) {
         applyRemoteState(msg.state, msg.hostSide);
         addLog('🔄 通信復帰：最新の盤面データを同期しました！', 'log-sys');
         saveGameLocal();
@@ -2673,11 +2744,10 @@ function setupConnHandlers(conn, onReadyCb) {
       });
       renderAll();
     } else if (msg.type === 'SYNC' && msg.state) {
-      const localRev = G ? (G.rev || 0) : -1;
       const remoteRev = msg.state.rev || msg.rev || 0;
       sendNet({ type: 'ACK', rev: remoteRev });
       // Ignore stale duplicate packets (never roll back!)
-      if (!G || remoteRev > localRev || (remoteRev === localRev && msg.state.phase !== G.phase)) {
+      if (isRemoteNewer(msg.state, remoteRev)) {
         applyRemoteState(msg.state, msg.hostSide);
         saveGameLocal();
         showScreen('game');
@@ -2699,6 +2769,7 @@ function setupConnHandlers(conn, onReadyCb) {
 }
 
 function applyRemoteState(remote, hostSide) {
+  const wasMyTurn = !!(G && G.phase === 'battle' && G.turnSide === G.mySide);
   const keepRole = net.role || (G ? G.role : 'guest');
   const keepRoom = net.roomCode || (G ? G.roomCode : uiSetup.roomCode);
   let mySide = G ? G.mySide : null;
@@ -2719,6 +2790,13 @@ function applyRemoteState(remote, hostSide) {
   localUI.selectedShipId = null;
   localUI.mode = 'idle';
   localUI.torpDir = null;
+
+  // v6 CRITICAL FIX: 1.2s guard when transitioning into MY turn so tapping "再同期" can NEVER ghost-tap "ターン終了"!
+  if (G.phase === 'battle' && G.turnSide === G.mySide && !wasMyTurn) {
+    localUI.turnGuardUntil = Date.now() + 1200;
+    playTone('click');
+    vibrate(25);
+  }
 }
 
 function forceSyncOrReconnect() {
@@ -3050,7 +3128,7 @@ function renderPrompt(viewer) {
       ? `${ship.name}：黄色の射線を確認し、「魚雷発射」を押すか同じラインを再タップ！`
       : `${ship.name}：魚雷を撃つ方向（上下左右の黄色マス）をタップしてください。`;
   } else if (localUI.mode === 'mine') {
-    el.textContent = `${ship.name}：紫の隣接マスをタップして機雷を敷設！（敵が踏むまで永続）`;
+    el.textContent = `${ship.name}：紫の隣接マスをタップして機雷（✕）を敷設！（敵・味方ともに見える永続封鎖罠）`;
   } else {
     el.textContent = `${ship.name}を選択中：下のボタンから行動を選んでください。`;
   }
@@ -3183,8 +3261,23 @@ function renderBoard(viewer) {
         cell.insertAdjacentHTML('beforeend', `<div class="base-icon">⚓<span>${G.base.hp}</span></div>`);
       }
 
+      // v6: Mines are visible to BOTH players! (Enemy mine = dangerous red-purple ✕, Own mine = dashed purple ✕)
+      const enemyMine = G.mines.find(mn => mn.side !== viewer && mn.x === x && mn.y === y);
       const myMine = G.mines.find(mn => mn.side === viewer && mn.x === x && mn.y === y);
-      if (myMine) cell.insertAdjacentHTML('beforeend', '<span class="marker-mine">🟣</span>');
+      const cellHasShip = !!getShipAt(x, y, viewer);
+      if (enemyMine) {
+        if (cellHasShip) {
+          cell.insertAdjacentHTML('beforeend', '<span class="mine-corner enemy">敵✕</span>');
+        } else {
+          cell.insertAdjacentHTML('beforeend', '<div class="marker"><div class="marker-mine-cell mine-enemy">✕<small>敵機雷</small></div></div>');
+        }
+      } else if (myMine) {
+        if (cellHasShip) {
+          cell.insertAdjacentHTML('beforeend', '<span class="mine-corner">自✕</span>');
+        } else {
+          cell.insertAdjacentHTML('beforeend', '<div class="marker"><div class="marker-mine-cell mine-own">✕<small>自機雷</small></div></div>');
+        }
+      }
 
       const oil = G.oilSpots.find(o => o.x === x && o.y === y);
       if (oil) cell.insertAdjacentHTML('beforeend', '<span class="marker-oil">🛢️</span>');
@@ -3343,7 +3436,7 @@ function renderControls(viewer) {
       renderAll();
     });
     if (m.hasMines) {
-      addActBtn('🟣 機雷', `残${ship ? ship.minesLeft : 0}`, 'mine', !canShipAct(ship) || !ship || ship.minesLeft <= 0, () => {
+      addActBtn('✕ 機雷', `残${ship ? ship.minesLeft : 0}`, 'mine', !canShipAct(ship) || !ship || ship.minesLeft <= 0, () => {
         localUI.mode = 'mine';
         renderAll();
       });
@@ -3378,7 +3471,7 @@ function renderControls(viewer) {
       }
     });
     if (m.hasMines) {
-      addActBtn('🟣 機雷', `残${ship ? ship.minesLeft : 0}`, 'mine', !canShipAct(ship) || !ship || ship.minesLeft <= 0, () => {
+      addActBtn('✕ 機雷', `残${ship ? ship.minesLeft : 0}`, 'mine', !canShipAct(ship) || !ship || ship.minesLeft <= 0, () => {
         localUI.mode = 'mine';
         renderAll();
       });
@@ -3556,7 +3649,7 @@ function showHelpModal() {
       <div class="legend-item"><strong>📡 残響</strong>：ソナー発信地点（戦から見える）</div>
       <div class="legend-item"><strong>旧位置</strong>：前回の探知残影（移動済みかも）</div>
       <div class="legend-item"><strong>⛰️ 島 / 浅</strong>：島は遮断・浅瀬は潜不可</div>
-      <div class="legend-item"><strong>🟣 機雷 / 🛢️ 油膜</strong>：永続罠＆HP1の跡</div>
+      <div class="legend-item"><strong>✕ 機雷（敵/自）</strong>：双方に見える永続封鎖罠</div>
     </div>
     <div class="guide-body">${GUIDE_TEXTS.bb}<br>${GUIDE_TEXTS.sub}</div>
     <button class="btn btn-primary" id="m-close">閉じる</button>
@@ -3732,6 +3825,7 @@ function initBindings() {
     localUI.deploySelectedId = getAliveShips(getViewerSide())[0]?.id || null;
     localUI.mode = 'idle';
     localUI.passLocked = false;
+    localUI.turnGuardUntil = Date.now() + 1000;
     showScreen('game');
     renderAll();
     if (G.playMode === 'online') connectOnline(G.role, G.roomCode, null);
@@ -3825,6 +3919,18 @@ function initBindings() {
 
   $('btn-end-turn').onclick = () => {
     if (!G || G.phase !== 'battle' || !isMyControl()) return;
+    // v6: Ignore accidental ghost-tap right after receiving turn via sync!
+    if (Date.now() < localUI.turnGuardUntil) return;
+
+    const m = getModeCfg();
+    const myShips = getAliveShips(getViewerSide());
+    const didAnything = myShips.some(s => s.movedThisTurn || s.actedThisTurn) || (m.useAP && G.ap < m.apPerTurn) || G.shipsActedCount > 0;
+    if (!didAnything) {
+      if (!confirm('まだ1回も行動していません！\n本当にこのままターンをパスして相手に渡しますか？')) return;
+      addLog(`⏭ ${sideLabel(G.turnSide)}が行動せずターン終了`, 'log-sys');
+    } else {
+      if (!confirm('まだ行動が残っています。\nこのターンを終了して相手に渡しますか？')) return;
+    }
     finishTurn();
   };
 
